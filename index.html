@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2026，你和小男孩一起去了哪些地方？</title>
 <meta name="description" content="小小孩的 2026 追團回顧。粉絲自製的非官方網站。">
-<meta name="theme-color" content="#C4391C">
+<meta name="theme-color" content="#8E1F12">
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -13,9 +13,9 @@
 @property --deep{syntax:'<color>';inherits:true;initial-value:#8E1F12}
 @property --beam{syntax:'<color>';inherits:true;initial-value:#FFD23F}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%}html{background-color:#8E1F12}
 body{--base:#C4391C;--deep:#8E1F12;--beam:#FFD23F;transition:--base .9s ease,--deep .9s ease,--beam .9s ease;
- font-family:Huninn,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff;background:var(--deep);overflow:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+ font-family:Huninn,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff;overflow:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
 body[data-cue=blue]{--base:#1657C9;--deep:#0A2F86;--beam:#6FE6FF}
 body[data-cue=green]{--base:#0B7A68;--deep:#06493F;--beam:#FFE45C}
 body[data-cue=rose]{--base:#BD2D5A;--deep:#7E1538;--beam:#FFC59E}
@@ -156,8 +156,14 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 .slide .mapbox{width:calc(100% + 48px);margin:4px -24px 0}.slide .line{min-height:27px}
 .home0{fill:var(--beam);stroke:#fff}
 .pin path{fill:#E5281F;stroke:#fff;stroke-width:1.6}.pin circle{fill:#fff}
-.pin>g{transform-origin:0 0;animation:pin .42s cubic-bezier(.3,1.9,.5,1) backwards}.still .pin>g{animation:none}
+.pin>g{transform-origin:0 0;animation:pin .42s cubic-bezier(.3,1.9,.5,1) backwards}.still .pin:not(.hop)>g{animation:none}
 @keyframes pin{from{opacity:0;transform:translateY(-34px) scale(.3)}}
+.pin.hop>g{animation:hopin .62s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+@keyframes hopin{0%,100%{transform:none}40%{transform:translateY(-17px) scale(1.18)}}
+.cty.shine{animation:shine 1.5s ease-in-out}@keyframes shine{40%{fill:rgba(255,255,255,.92)}}
+.stamp{position:absolute;right:16px;bottom:8px;width:128px;height:128px;border-radius:50%;display:grid;align-content:center;justify-items:center;text-align:center;background:#FFD23F;color:#7A1A0E;transform:rotate(-12deg);box-shadow:inset 0 0 0 4px #FFD23F,inset 0 0 0 6px #7A1A0E,0 14px 26px -10px rgba(0,0,0,.6);animation:stamp .55s cubic-bezier(.2,1.5,.4,1) .75s backwards}
+.stamp small{font-size:12.5px;line-height:1.3}.stamp b{font-size:31px;line-height:1.12;font-weight:700;white-space:nowrap}.stamp b i{font-style:normal;font-size:16px;margin-left:2px}
+@keyframes stamp{from{opacity:0;transform:rotate(14deg) scale(2.8)}}
 .tip{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,72%);padding:9px 14px 10px;border-radius:16px;background:#fff;color:#3a1a14;text-align:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.6);pointer-events:none;will-change:transform}
 .tip[hidden]{display:none}.tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-8px;width:18px;height:18px;margin-left:-9px;background:#fff;border-radius:3px;transform:rotate(45deg);z-index:-1}
 .tip>div{animation:tip .4s cubic-bezier(.3,1.7,.5,1)}@keyframes tip{from{opacity:0;transform:translateY(12px) scale(.7)}}
@@ -182,8 +188,8 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 #final{overflow-y:auto;display:block;padding-bottom:calc(env(safe-area-inset-bottom) + 34px)}
 #final .wrap{max-width:480px;margin:0 auto}
 #final h1{font-size:34px;text-align:center;margin-bottom:4px}
-.duo{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:6px;margin:12px 0 14px}
-.duo .left{position:relative;min-height:min(440px,64vh);margin-left:-20px}.duo .left .mapbox{position:absolute;inset:0;height:auto}
+.duo{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:6px;margin:12px 0 10px}
+.duo .left{position:relative;margin-left:-20px}.duo .left .mapbox{position:absolute;inset:0;height:auto}
 #replay{width:100%;min-height:48px;padding:0 10px;margin-top:12px;font-size:16px}
 .duo.solo{grid-template-columns:1fr}.duo.solo .left{min-height:0;margin:0;display:grid;gap:12px;justify-items:center}
 .share{display:grid;gap:10px;margin-top:16px}
@@ -197,7 +203,7 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 .stats{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;margin:0}.stats>div{padding:9px 11px;border-radius:18px}.stats dt{font-size:clamp(11.5px,3.3vw,13.5px);line-height:1.4;opacity:.95}.stats dd{margin:0;font-size:19px;line-height:1.3}.duo .stats dd small{font-size:13px}.stats dd.n{font-size:clamp(24px,7vw,30px);line-height:1.15;white-space:nowrap}.stats dd i{font-style:normal;white-space:nowrap}.stats dd small{font-size:14.5px}.stats .w{grid-column:1/-1}
 #final .act{display:flex;gap:10px;justify-content:center;margin:0 0 18px}#final .act .glass{padding:0 22px;font-size:17px;min-height:50px}
 #final .small{text-align:center;margin-top:22px}
-@media(min-width:900px){#final .wrap{max-width:680px}.duo .left{min-height:560px}.share{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){#final .wrap{max-width:680px}.share{grid-template-columns:1fr 1fr}}
 @media(max-height:760px){#from h2{margin-bottom:8px;font-size:23px}.chip{min-height:36px}.chips{gap:5px}.grp{margin-bottom:5px}.grp>span{padding-top:7px}}
 @media(max-height:700px){.eq{height:30vh}.hero{height:27vh}#home .yr{font-size:84px}#home h1{font-size:30px}}
 @media(max-width:380px){.pick h2{font-size:25px}.pick .sub{font-size:13px}.chip{padding:0 8px;font-size:14.5px}.chips{gap:5px}}
@@ -342,14 +348,17 @@ const fx=(()=>{const c=$('#fx'),g=c.getContext('2d');let p=[],on=false,W,H;const
 
 /* ---------- 換頁 ---------- */
 const ORDER=['home','h1','h2','from','story','final'],CUE={home:'',h1:'blue',h2:'green',from:'rose',final:'blue'};
-function cue(c){document.body.dataset.cue=c||''}
+/* 手機瀏覽器的頂端與底部跟著換色：同時更新 theme-color 與網頁底色（各版本 Safari 看的地方不同） */
+const EDGE={'':'#8E1F12',blue:'#0A2F86',green:'#06493F',rose:'#7E1538'};
+function cue(c){document.body.dataset.cue=c||'';const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;
+  const m=document.createElement('meta');m.name='theme-color';m.content=e;$('meta[name=theme-color]').replaceWith(m)}
 function go(id){const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
 addEventListener('pointerdown',e=>{const b=e.target.closest('.glass');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}});
 
 /* ---------- 勾選頁 ---------- */
 function buildPick(id,title,sub,list,back,next,nextText){
   const el=$('#'+id);
-  el.innerHTML=`<div class="col in"><h2>${title}</h2><p class="sub" style="--i:1"><span>${sub}・按下選擇你有參加的場次</span><span class="cnt num"></span></p></div><div class="list">${list.map(s=>`<button class="show" aria-pressed="false" data-i="${s.i}"><span class="dt num">${md(s)}<small>星期${WD[s.wd]}</small></span><span><span class="nm">${esc(s.n)}</span><span class="pl">${esc([s.c,s.v].filter(Boolean).join('・')||'場地未公開')}</span></span><span class="ck"><b>有去</b></span></button>`).join('')}</div>
+  el.innerHTML=`<div class="col in"><h2>${title}</h2><p class="sub" style="--i:1"><span>${sub}・選擇你有參加的場次</span><span class="cnt num"></span></p></div><div class="list">${list.map(s=>`<button class="show" aria-pressed="false" data-i="${s.i}"><span class="dt num">${md(s)}<small>星期${WD[s.wd]}</small></span><span><span class="nm">${esc(s.n)}</span><span class="pl">${esc([s.c,s.v].filter(Boolean).join('・')||'場地未公開')}</span></span><span class="ck"><b>有去</b></span></button>`).join('')}</div>
   <div class="more" aria-hidden="true"><span><svg viewBox="0 0 24 32"><path d="M5 5l7 7 7-7"/><path d="M5 15l7 7 7-7"/></svg>往下滑<svg viewBox="0 0 24 32"><path d="M5 5l7 7 7-7"/><path d="M5 15l7 7 7-7"/></svg></span></div>
   <div class="bar"><div>${back?`<button class="glass round" data-go="${back}" aria-label="回上一頁">${ICON.l}</button>`:''}<button class="glass grow" data-go="${next}">${nextText}</button></div></div>`;
 }
@@ -416,7 +425,10 @@ function Journey(box,line,t,done,still){
     for(const x in pinAt)pinAt[x].setAttribute('transform',`translate(${pinAt[x].p[0]} ${pinAt[x].p[1]}) scale(${z*ps})`);
     legs.setAttribute('stroke-width',(n>16?2.4:3.4)*ps*z);
     if(at0){const x=(at0[0]-view[0])/z,y=(at0[1]-view[1])/z,w=tip.offsetWidth,h=tip.offsetHeight,l=Math.max(8,Math.min(W-w-8,x-w/2)),tp=Math.max(2,y-h-38);tip.style.transform=`translate(${l}px,${tp}px)`;tip.style.setProperty('--ax',Math.max(18,Math.min(w-18,x-l))+'px')}}
-  function finish(){dead=true;cancelAnimationFrame(raf);view=[...FULL];hide();ring&&ring.remove();van.style.display='none';paint();say(`${n} 站，走過 ${t.nC} 個縣市`);done&&done()}
+  function finish(){dead=true;cancelAnimationFrame(raf);view=[...FULL];hide();ring&&ring.remove();van.style.display='none';paint();
+    if(!still){say('每個圖釘，都是你們見面的地方');const P=Object.values(pinAt).sort((a,b)=>a.p[1]-b.p[1]);P.forEach((g,i)=>{g.style.setProperty('--d',(i/P.length*.7).toFixed(2)+'s');g.classList.add('hop')});$$('.cty.vis',svg).forEach(c=>c.classList.add('shine'));
+      box.insertAdjacentHTML('beforeend',`<div class="stamp"><small>2026 追團達成</small><b>${n}<i>站</i></b><small>走過 ${t.nC} 個縣市</small></div>`);setTimeout(()=>{if(box.isConnected&&box.closest('.on'))fx(110)},900)}
+    done&&done()}
   function skip(){if(dead)return;phase='skip';settle();box.classList.add('still');while(k<n){if(!stops[k].leg)depart();land();k++}finish()}
   function tick(now){if(dead)return;const dt=Math.min(60,now-(last||now));last=now;
     if(!api.paused){el+=dt;const D=T[k],sl=slow(k);
@@ -460,7 +472,7 @@ function player(L){
   function toggle(){paused=!paused;if(j)j.paused=paused;btn.innerHTML=paused?ICON.play:ICON.pause;btn.setAttribute('aria-label',paused?'繼續':'暫停')}
   function end(){stop();final()}
   function stop(){dead=true;j&&j.stop()}
-  function tick(now){if(dead)return;const dt=Math.min(100,now-(last||now));last=now;if(!paused&&!calm&&i>=0){const x=L[i];if(x.map){if(mapDone)el+=dt;pg[i].style.setProperty('--p',mapDone?1:(j?j.p*.96:0));if(el>3600)show(i+1)}else{el+=dt;pg[i].style.setProperty('--p',Math.min(1,el/x.ms));if(el>x.ms)show(i+1)}}requestAnimationFrame(tick)}
+  function tick(now){if(dead)return;const dt=Math.min(100,now-(last||now));last=now;if(!paused&&!calm&&i>=0){const x=L[i];if(x.map){if(mapDone)el+=dt;pg[i].style.setProperty('--p',mapDone?1:(j?j.p*.96:0));if(el>4400)show(i+1)}else{el+=dt;pg[i].style.setProperty('--p',Math.min(1,el/x.ms));if(el>x.ms)show(i+1)}}requestAnimationFrame(tick)}
   $('#ctl').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;a==='pause'?toggle():a==='next'?(j&&!mapDone?j.skip():show(i+1)):show(i-1)};
   requestAnimationFrame(tick);return {show,stop};
 }
@@ -479,7 +491,7 @@ function final(){
   <div class="share" style="--i:3"><button class="sbtn ig" data-share="Instagram">${LOGO.ig}分享到 Instagram</button><button class="sbtn fb" data-share="Facebook">${LOGO.fb}分享到 Facebook</button><p id="note" role="status"></p></div>
   <p class="small" style="margin-top:8px">粉絲自製的非官方網站，不代表樂團立場<br>地點與里程資料 © OpenStreetMap 貢獻者</p></div>`;
   go('final');$('#final').scrollTop=0;
-  if(t.m){FJ&&FJ.stop();FJ=Journey($('#final .mapbox'),null,t,null,true)}
+  if(t.m){FJ&&FJ.stop();const L=$('#final .left'),far=[t.origin&&DATA.hp[t.origin],...t.known.map(s=>DATA.vp[s.v])].some(p=>p&&p[0]<100);L.style.minHeight=Math.round(L.clientWidth*714/(far?518:384))+'px';FJ=Journey($('#final .mapbox'),null,t,null,true)}
   $('#replay').onclick=()=>story();
   $$('[data-share]').forEach(b=>b.onclick=()=>{$('#note').textContent=`分享到 ${b.dataset.share} 的功能準備中`});
 }
