@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2026，你和小男孩一起去了哪些地方？</title>
 <meta name="description" content="小小孩的 2026 追團回顧。粉絲自製的非官方網站。">
-<meta name="theme-color" content="#8E1F12">
+<meta name="theme-color" content="#9C3B18">
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
 @property --deep{syntax:'<color>';inherits:true;initial-value:#8E1F12}
 @property --beam{syntax:'<color>';inherits:true;initial-value:#FFD23F}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}html{background-color:#8E1F12}
+html,body{height:100%}html{background-color:#9C3B18}
 body{--base:#C4391C;--deep:#8E1F12;--beam:#FFD23F;transition:--base .9s ease,--deep .9s ease,--beam .9s ease;
  font-family:Huninn,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff;overflow:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
 body[data-cue=blue]{--base:#1657C9;--deep:#0A2F86;--beam:#6FE6FF}
@@ -40,6 +40,10 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 @keyframes hop{to{transform:translateY(-9px)}}
 .stick{fill:var(--beam);transition:fill .9s}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* 瀏覽器頂端與底部的顏色：iOS 26 以後的 Safari 會取這兩條的底色，遮罩讓它們在畫面上看不見 */
+.edge{position:fixed;left:0;width:100%;height:14px;z-index:999;pointer-events:none;background-color:#9C3B18;transition:background-color .9s ease;-webkit-mask-image:linear-gradient(to right,transparent,transparent);mask-image:linear-gradient(to right,transparent,transparent)}
+.edge.t{top:0}.edge.b{bottom:0;background-color:#7D1A10}
 
 /* 玻璃按鍵 */
 .glass{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 28px;border-radius:999px;font-size:19px;white-space:nowrap;isolation:isolate;
@@ -199,7 +203,8 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 .sbtn.fb{background:#0866FF}
 #note{min-height:21px;text-align:center;font-size:14px}
 .tcard{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;padding:18px;margin-bottom:12px}.tcard svg,.tcard img{width:112px;overflow:visible}
-.tcard .cat{font-size:26px;margin:0 0 9px;text-shadow:none}.tcard .subs{justify-content:flex-start;margin:0;gap:6px}.tcard .subs span{font-size:15px;padding:5px 12px;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.tcard .cat{font-size:26px;margin:0 0 9px;text-shadow:none}.tcard .subs{justify-content:flex-start;margin:0;gap:6px}.on .tcard .subs span{animation-duration:.45s;animation-delay:calc(var(--i)*.09s + .5s)}
+.tcard .subs span{font-size:15px;padding:5px 12px;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
 .stats{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;margin:0}.stats>div{padding:9px 11px;border-radius:18px}.stats dt{font-size:clamp(11.5px,3.3vw,13.5px);line-height:1.4;opacity:.95}.stats dd{margin:0;font-size:19px;line-height:1.3}.duo .stats dd small{font-size:13px}.stats dd.n{font-size:clamp(24px,7vw,30px);line-height:1.15;white-space:nowrap}.stats dd i{font-style:normal;white-space:nowrap}.stats dd small{font-size:14.5px}.stats .w{grid-column:1/-1}
 #final .act{display:flex;gap:10px;justify-content:center;margin:0 0 18px}#final .act .glass{padding:0 22px;font-size:17px;min-height:50px}
 #final .small{text-align:center;margin-top:22px}
@@ -226,6 +231,7 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 <section class="page" id="final"></section>
 </main>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="edge t" aria-hidden="true"></div><div class="edge b" aria-hidden="true"></div>
 
 <script>
 /* ===== 之後要換圖片，改這裡就好 =====
@@ -349,8 +355,10 @@ const fx=(()=>{const c=$('#fx'),g=c.getContext('2d');let p=[],on=false,W,H;const
 /* ---------- 換頁 ---------- */
 const ORDER=['home','h1','h2','from','story','final'],CUE={home:'',h1:'blue',h2:'green',from:'rose',final:'blue'};
 /* 手機瀏覽器的頂端與底部跟著換色：同時更新 theme-color 與網頁底色（各版本 Safari 看的地方不同） */
-const EDGE={'':'#8E1F12',blue:'#0A2F86',green:'#06493F',rose:'#7E1538'};
-function cue(c){document.body.dataset.cue=c||'';const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;
+/* EDGE＝頂端、FOOT＝底部，都是照各頁畫面邊緣實際量到的顏色 */
+const FOOT={home:'#7D1A10','':'#BB5D20',blue:'#2C7AC0',green:'#668D57',rose:'#C0606A',fromrose:'#D36670',finalblue:'#509BDF'};
+const EDGE={'':'#9C3B18',blue:'#184696',green:'#245C46',rose:'#91304A'};
+function cue(c){document.body.dataset.cue=c||'';const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;$('.edge.t').style.backgroundColor=e;$('.edge.b').style.backgroundColor=FOOT[document.body.dataset.page+(c||'')]||FOOT[c||'']||e;
   const m=document.createElement('meta');m.name='theme-color';m.content=e;$('meta[name=theme-color]').replaceWith(m)}
 function go(id){const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
 addEventListener('pointerdown',e=>{const b=e.target.closest('.glass');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}});
