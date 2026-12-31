@@ -138,9 +138,9 @@ body:not([data-page=home]) #aud{display:none}
 .bar .grow::before{opacity:.35}.bar .round{background:color-mix(in srgb,var(--deep) 78%,transparent)}
 
 /* 出發地 */
-#from{justify-content:flex-start;overflow-y:auto;padding-bottom:0}#from>*{flex-shrink:0}.send{position:sticky;bottom:0;z-index:5;width:100%;max-width:480px;margin-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}.send .grow{min-height:62px;font-size:20px}.send .grow[disabled]{opacity:.72}
+#from{justify-content:flex-start;overflow-y:auto;padding-bottom:0}#from>*{flex-shrink:0}.send{position:sticky;bottom:0;z-index:5;width:100%;max-width:480px;margin-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}.send .grow{min-height:62px;font-size:20px}.send .grow[aria-disabled=true]{opacity:.72}
 #from h2{font-size:28px;text-align:center;margin-bottom:18px}
-.lower{position:relative}.pickc{position:relative}.pickc .grp{position:relative;z-index:1;pointer-events:none}.pickc .chip{pointer-events:auto}.lower{--mh:clamp(225px,calc(100dvh - 415px),350px);min-height:calc(var(--mh) - 12px)}#mini{position:absolute;right:-14px;top:-12px;height:var(--mh);width:auto;aspect-ratio:520/690;z-index:0;pointer-events:none}#mini .cty{fill:rgba(255,255,255,.34);stroke:rgba(255,255,255,.9);stroke-width:1.4}#mini .cty.sel{fill:#fff}
+.lower{position:relative;display:flex}.lower>div{flex:1;min-width:0;display:flex;flex-direction:column}.lower .any{margin-top:auto;position:relative;z-index:1;align-self:flex-start}.pickc{position:relative}.pickc .grp{position:relative;z-index:1;pointer-events:none}.pickc .chip{pointer-events:auto}.lower{--mh:clamp(225px,calc(100dvh - 415px),350px);min-height:calc(var(--mh) - 12px)}#mini{position:absolute;right:-14px;top:-12px;height:var(--mh);width:auto;aspect-ratio:520/690;z-index:0;pointer-events:none}#mini .cty{fill:rgba(255,255,255,.34);stroke:rgba(255,255,255,.9);stroke-width:1.4}#mini .cty.sel{fill:#fff}
 .cty{fill:rgba(255,255,255,.24);stroke:rgba(255,255,255,.65);stroke-width:1;transition:fill .35s}.cty.sel{fill:#fff}.cty.vis{fill:rgba(255,255,255,.5)}
 .grp{display:grid;grid-template-columns:38px 1fr;gap:8px;margin-bottom:7px;align-items:start}.grp>span{font-size:14px;padding-top:9px;opacity:.95}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -177,6 +177,15 @@ body:not([data-page=home]) #aud{display:none}
 @keyframes pin{from{opacity:0;transform:translateY(-34px) scale(.3)}}
 .pin.hop>g{animation:hopin .62s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
 @keyframes hopin{0%,100%{transform:none}40%{transform:translateY(-17px) scale(1.18)}}
+/* 遊戲式提示 */
+#hint{position:fixed;left:0;right:0;top:44%;z-index:60;display:grid;place-items:center;padding:0 14px;pointer-events:none;animation:hintup 2.1s cubic-bezier(.4,0,.6,1) forwards}
+#hint b{font-weight:700;font-size:clamp(21px,6.3vw,28px);line-height:1.3;white-space:nowrap;color:#FFE14D;paint-order:stroke fill;-webkit-text-stroke:7px #4A0A28;filter:drop-shadow(0 4px 0 #2b0416) drop-shadow(0 0 16px rgba(255,190,60,.55));animation:hintpop .18s ease-out backwards}
+@keyframes hintup{0%,52%{transform:none;opacity:1}100%{transform:translateY(-110px);opacity:0}}@keyframes hintpop{from{transform:scale(.6);opacity:0}}
+/* 場地都不公開時的神秘地圖 */
+.mystery .cty{fill:rgba(255,255,255,.13);stroke:rgba(255,255,255,.42)}.mystery .q{transform-box:fill-box;transform-origin:50% 50%;animation:qin 1s cubic-bezier(.2,1.3,.4,1) .35s backwards,qfloat 3.6s ease-in-out 1.35s infinite alternate}.mystery .q text{font-size:330px;fill:#fff;text-anchor:middle;filter:drop-shadow(0 0 10px rgba(255,255,255,.75)) drop-shadow(0 0 34px var(--beam))}.mystery .halo{transform-box:fill-box;transform-origin:50% 50%;animation:halo 1.8s ease-in-out infinite alternate}
+/* 最後一頁的問號調暗，不搶過稱號 */
+#final .mystery .q text{fill:rgba(255,255,255,.5);filter:drop-shadow(0 0 8px rgba(255,255,255,.18))}#final .mystery .halo{display:none}
+@keyframes qin{from{opacity:0;transform:scale(.3) rotate(-24deg)}}@keyframes qfloat{from{transform:translateY(7px) rotate(-3deg)}to{transform:translateY(-9px) rotate(4deg)}}@keyframes halo{from{opacity:.45;transform:scale(.86)}to{opacity:1;transform:scale(1.08)}}
 .cty.shine{animation:shine 1.5s ease-in-out}@keyframes shine{40%{fill:rgba(255,255,255,.92)}}
 .stamp{position:absolute;right:16px;bottom:8px;width:128px;height:128px;border-radius:50%;display:grid;align-content:center;justify-items:center;text-align:center;background:#FFD23F;color:#7A1A0E;transform:rotate(-12deg);box-shadow:inset 0 0 0 4px #FFD23F,inset 0 0 0 6px #7A1A0E,0 14px 26px -10px rgba(0,0,0,.6);animation:stamp .55s cubic-bezier(.2,1.5,.4,1) .75s backwards}
 .stamp small{font-size:12.5px;line-height:1.3}.stamp b{font-size:31px;line-height:1.12;font-weight:700;white-space:nowrap}.stamp b i{font-style:normal;font-size:16px;margin-left:2px}
@@ -227,9 +236,10 @@ body:not([data-page=home]) #aud{display:none}
 @media(min-width:900px){#final .wrap{max-width:680px}.share{grid-template-columns:1fr 1fr}}
 @media(max-height:820px){#home .ttl{padding-bottom:68px}#ready{bottom:calc(100% + 16px);min-height:38px}}
 @media(max-height:760px){#from h2{margin-bottom:8px;font-size:23px}.chip{min-height:36px}.chips{gap:5px}.grp{margin-bottom:5px}.grp>span{padding-top:7px}}
+@media(max-height:620px){.lower .any{margin-top:3px}}
 @media(max-height:700px){.eq{height:30vh}.hero{height:27vh}#home .yr{font-size:84px}#home h1{font-size:30px}}
 @media(max-width:380px){#aud{top:calc(env(safe-area-inset-top) + 8px);right:10px}#aud .glass.round{width:38px;min-height:38px}#apan{top:46px}.pick h2{font-size:25px}.pick .sub{font-size:13px}.chip{padding:0 8px;font-size:14.5px}.chips{gap:5px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#hint{animation:hintstill 2.1s linear forwards!important}@keyframes hintstill{0%,85%{opacity:1}100%{opacity:0}}}
 </style>
 </head>
 <body data-page="home">
@@ -284,122 +294,143 @@ function calcStats(sel,origin){
     headTail:months.some(m=>sel.some(s=>mon(s)===m&&day(s)<=10)&&sel.some(s=>mon(s)===m&&day(s)>=21)),
     multiVenue:Object.values(ven).some(v=>v.size>=2), outside:outside.length,
     outTop:Math.max(0,...Object.entries(cnt).filter(([c])=>origin&&c!==origin).map(([,k])=>k)),
+    outCity:Object.keys(cnt).filter(c=>origin&&c!==origin).sort((a,b)=>cnt[b]-cnt[a])[0]||'',
+    isle:reg['離島']||0, isleC:Object.keys(cnt).filter(c=>REGION[c]==='離島').length, dec:sel.filter(s=>mon(s)===12).length,
+    monthTop:Math.max(...months.map(m=>sel.filter(s=>mon(s)===m).length)), sameHol:Math.max(...sel.map(s=>s.hol?sel.filter(x=>x.hol===s.hol).length:0)), ids:sel.map(s=>s.i).join(','),
     first:sel.some(s=>s.i===0), last:sel.some(s=>s.pub&&s.d===lastPub.d), seasons:season.size,
     quarters:new Set(months.map(m=>Math.ceil(m/3))).size, origin, oReg:origin?REGION[origin]:'',
     allC:new Set(all.filter(s=>s.v).map(s=>s.c)).size,
     km:origin?known.reduce((t,s)=>t+2*DATA.km[origin][DATA.venues.indexOf(s.v)],0):null};
 }
 
-/* 五大類：由上往下檢查，符合第一個就停 */
+/* 五個大標，一個大標對應一位團員 */
 const CATS=[
- {id:'attend',role:'vocal',member:'主唱',name:'有來就是好孩子',line:'你一出現，就是最好的應援。',
-  when:t=>t.n===1||t.rate>=.5},
- {id:'home',role:'bass',member:'貝斯手',name:'這裡我很熟',line:'有些地方，你去到像回家。',
-  when:t=>t.m>=3&&(t.topN/t.m>=.5||(t.topN>=4&&t.topN/t.m>=.4))},
- {id:'time',role:'drums',member:'鼓手',name:'我的行事曆都是演出',line:'你的一年，照著演出的節拍走。',
-  when:t=>t.months.length>=7||t.run>=4||t.holidays>=3},
- {id:'road',role:'guitarA',member:'吉他手',name:'我的青春在路上',line:'舞台在哪裡，你就往哪裡去。',
-  when:t=>t.nC>=5||Object.keys(t.reg).length>=3||(t.nC>=3&&t.outside>=3)},
- {id:'again',role:'guitarB',member:'吉他手',name:'我們又見面了',line:'每次說下次見，你真的都來了。',when:()=>true}
+ {id:'attend',role:'vocal',member:'主唱',name:'有來就是好孩子',line:'你一出現，就是最好的應援。'},
+ {id:'home',role:'bass',member:'貝斯手',name:'這裡我很熟',line:'有些地方，你去到像回家。'},
+ {id:'time',role:'drums',member:'鼓手',name:'我的行事曆都是演出',line:'你的一年，照著演出的節拍走。'},
+ {id:'road',role:'guitarA',member:'吉他手',name:'我的青春在路上',line:'舞台在哪裡，你就往哪裡去。'},
+ {id:'again',role:'guitarB',member:'吉他手（帶墨鏡）',name:'我們又見面了',line:'每次說下次見，你真的都來了。'}
 ];
 
-/* 小稱號：[名稱, 同類群組, 條件]，同群組只取最前面符合的一個 */
+/* 小稱號：[名稱, 同類群組, 條件]，同群組是同一種條件的高低，只留最前面符合的一個，再從留下來的裡面隨機抽 */
 const TITLES={
  attend:[
-  ['全勤小小孩','rate',t=>t.rate>=1],['場場不缺席','rate',t=>t.rate>=.9],['認真上課的小小孩','rate',t=>t.rate>=.8],['模範小小孩','rate',t=>t.rate>=.6],['有空就來小小孩','rate',t=>t.rate>=.3],
-  ['初次見面小小孩','n',t=>t.n===1],['資深小小孩','n',t=>t.n>=15],
-  ['縣市大滿貫','x',t=>t.nC===t.allC],['年初年末都在場','x',t=>t.first&&t.last],['四季都見面','x',t=>t.seasons===4],['年度首發小小孩','x',t=>t.first],['年度完結篇','x',t=>t.last],
-  ['這不是順路','y',t=>t.origin&&t.m===t.n&&t.outside===t.m],['回家路上小小孩','y',t=>t.origin&&t.tops.length===1&&t.tops[0]===t.origin],['下次還是會去','z',()=>true]],
+  ['全勤小小孩','rate',t=>t.rate>=1],['場場不缺席','rate',t=>t.rate>=.9],['資深小小孩','rate',t=>t.rate>=.8],['模範小小孩','rate',t=>t.rate>=.7],['努力到場的小小孩','rate',t=>t.rate>=.6],['有空就來小小孩','rate',t=>t.rate>=.3],
+  ['你是不是不用上班','n',t=>t.n>=50],['生活重心很明顯','n',t=>t.n>=30],['偶爾來報到','n',t=>t.n>=5&&t.n<=14],['初次見面小小孩','n',t=>t.n===1],
+  ['下半年才入坑','late',t=>t.months[0]>=9],['追到出海','sea',t=>t.isle>=1],['縣市大滿貫','all',t=>t.nC===t.allC],
+  ['年初年末都在場','x',t=>t.first&&t.last],['年度首發小小孩','x',t=>t.first],['四季都見面','s',t=>t.seasons===4],
+  ['這不是順路','o',t=>t.origin&&t.m===t.n&&t.outside===t.m],['回家路上小小孩','o',t=>t.origin&&t.tops.length===1&&t.tops[0]===t.origin]],
  home:[
-  ['專一小小孩','share',t=>t.m>=3&&t.m===t.n&&t.nC===1],['在地小小孩','share',t=>t.topN/t.n>=.5],
-  ['城市守護者','n',t=>t.topN>=8],['熟面孔','n',t=>t.topN>=5],
-  ['主場優勢','o',t=>t.origin&&t.tops.length===1&&t.tops[0]===t.origin],['熟悉的陌生城市','o',t=>t.outTop>=3],
-  ['中部巡邏員','r',t=>(t.reg['中']||0)>=3],['南部駐點小小孩','r',t=>(t.reg['南']||0)>=3],['二訪不嫌多','v',t=>t.multiVenue],['下次還是會去','z',()=>true]],
+  ['專一小小孩','share',t=>t.n>=2&&t.m===t.n&&t.nC===1],['在地小小孩','share',t=>t.n>=2&&t.topN/t.n>.5],
+  ['城市守護者','n',t=>t.topN>=8],['熟面孔','n',t=>t.topN>=3],
+  ['主場優勢','o',t=>t.origin&&t.tops.length===1&&t.tops[0]===t.origin],
+  ['你是不是住在「」','out',t=>t.outTop>=5],['熟悉的陌生城市','out',t=>t.outTop>=3],
+  ['中部巡邏員','mid',t=>(t.reg['中']||0)>=3],['南部駐點小小孩','south',t=>(t.reg['南']||0)>=3],['二訪不嫌多','v',t=>t.multiVenue],['城市巡迴固定班底','m',t=>t.m>=10]],
+ time:[
+  ['追團行事曆管理員','m',t=>t.months.length>=10],['人在上班，心在演出','m',t=>t.months.length>=6],['只要有空就出現','m',t=>t.months.length>=4],
+  ['行事曆沒有空白','r',t=>t.run>=12],['月月都有安排','r',t=>t.run>=6],['不見不散小小孩','r',t=>t.run>=3],
+  ['週末失蹤人口','w',t=>t.weekends>=8],['週末行程管理大師','w',t=>t.weekends>=6],
+  ['連假不在家','h',t=>t.holidays>=2],['連假固定班底','h2',t=>t.sameHol>=2],
+  ['年底衝刺小小孩','dec',t=>t.dec>=3],['月底衝刺小小孩','e',t=>t.monthEnd>=3],['從春天陪到冬天','q',t=>t.months[0]<=6&&t.months[t.months.length-1]>=7],
+  ['年度鐵粉','n',t=>t.n>=20],['資深追團人','n',t=>t.n>=15],['穩定出席','n',t=>t.n>=10]],
  road:[
   ['縣市收集狂','c',t=>t.nC>=10],['全台趴趴走','c',t=>t.nC>=8],['跨縣市移動專家','c',t=>t.nC>=5],['說走就走小小孩','c',t=>t.nC>=3],
   ['北漂追團人','s',t=>t.oReg==='南'&&(t.reg['北']||0)>=3],['東漂小小孩','s',t=>['北','中','南'].includes(t.oReg)&&(t.reg['東']||0)>=2],
-  ['跨區打卡達人','r',t=>['北','中','南','東'].every(r=>t.reg[r])],['南北奔波組','r',t=>t.reg['北']&&t.reg['南']],
-  ['交通費贊助商','o',t=>t.outside>=8],['高鐵熟客','o',t=>t.outside>=5],['外縣市觀光客','o',t=>t.origin&&t.m===t.n&&t.outside===t.m],
-  ['不在家協會會員','z',t=>t.n>=10&&t.nC>=5],['追團導航王','z',t=>new Set(t.known.map(s=>s.v)).size>=5],['來都來了組','z',t=>t.nC>=3]],
- time:[
-  ['全年無休小小孩','m',t=>t.months.length===12],['追團行事曆管理員','m',t=>t.months.length>=10],['人在上班，心在演出','m',t=>t.months.length>=6],
-  ['月月見面組','r',t=>t.run>=6],['不見不散小小孩','r',t=>t.run>=3],
-  ['週末失蹤人口','w',t=>t.weekends>=8],['週末行程管理大師','w',t=>t.weekends>=6],['連假不在家','h',t=>t.holidays>=2],
-  ['月底衝刺小小孩','e',t=>t.monthEnd>=3],['月初月末都見面','e',t=>t.headTail],['一直都在','q',t=>t.quarters>=3],['從春天陪到冬天','q',t=>t.months[0]<=6&&t.months[t.months.length-1]>=7],['年度鐵粉','z',t=>t.n>=10],['穩定交作業','z',t=>t.n>=5],['只要有空就出現','z',()=>true]],
+  ['地圖邊界只是參考','r',t=>['北','中','南','東','離島'].every(r=>t.reg[r])],['跨區打卡達人','r',t=>['北','中','南','東'].every(r=>t.reg[r])],['南北奔波組','r',t=>t.reg['北']&&t.reg['南']],
+  ['外縣市觀光客','o',t=>t.origin&&t.m===t.n&&t.outside===t.m],
+  ['追團追到海的另一邊','sea',t=>t.isle>=1&&t.m-t.isle>=2],['島嶼收集家','isle',t=>t.isleC>=2]],
  again:[
-  ['年初年末都在場','x',t=>t.first&&t.last],['年度開場嘉賓','x',t=>t.first],['年末壓軸小小孩','x',t=>t.last],
-  ['一月開張，十二月收工','y',t=>t.months.includes(1)&&t.months.includes(12)],['今年也沒缺席','y',t=>t.months.some(m=>m<=3)&&t.months.some(m=>m>=10)],
-  ['一直都在','q',t=>t.quarters>=3],['從春天陪到冬天','q',t=>t.months[0]<=6&&t.months[t.months.length-1]>=7],
-  ['來都來了組','c',t=>t.nC>=3],['這堂課我有來','n',t=>t.n>=3],['小男孩召喚成功','n',t=>t.n===2],['下次還是會去','z',()=>true]]
+  ['從頭到尾都在','x',t=>t.first&&t.last],['年度開場嘉賓','x',t=>t.first],['年末壓軸小小孩','x',t=>t.last],
+  ['一月開張，十二月收工','y',t=>t.months.includes(1)&&t.months.includes(12)],['今年也沒缺席','any',t=>t.n>=1],['從春天陪到冬天','q',t=>t.months[0]<=6&&t.months[t.months.length-1]>=7],
+  ['老朋友見面會','n',t=>t.n>=10],['不用約也會到','n',t=>t.n>=5],['見面不用理由','n',t=>t.n>=3],['下次還是會去','n10',t=>t.n>=10],
+  ['說好下次見','r',t=>t.run>=3],['你真的又來了','mm',t=>t.monthTop>=3],['熟面孔','city',t=>t.topN>=3],['明年也要見','q4',t=>t.months.some(m=>m>=10)],['真的沒有在開玩笑','rate',t=>t.rate>=1]]
 };
-function pickTitle(t){
-  const cat=CATS.find(c=>c.when(t)),used=new Set(),subs=[];
-  for(const [name,g,ok] of TITLES[cat.id]){if(subs.length===3)break;if(!used.has(g)&&ok(t)){used.add(g);subs.push(name)}}
-  return {cat,subs};
+
+/* 抽籤：每個瀏覽器存一個亂數種子，同樣的場次與出發地永遠抽到同樣的結果，重新整理也不變。只存種子，不存勾選內容 */
+const SEED=(()=>{const mk=()=>String(Math.floor(Math.random()*4294967296));try{let v=localStorage.getItem('recap-seed');if(!v){v=mk();localStorage.setItem('recap-seed',v)}return v}catch(e){return mk()}})();
+function lots(key){let h=2166136261;for(const c of key)h=Math.imul(h^c.codePointAt(0),16777619);return ()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return ((x^x>>>14)>>>0)/4294967296}}
+function eligible(id,t){const used=new Set();return TITLES[id].filter(([,g,ok])=>!used.has(g)&&ok(t)&&used.add(g)).map(x=>x[0])}
+function pickTitle(t,seed=SEED){
+  const rnd=lots(seed+'|'+(t.origin||'')+'|'+t.ids),pool=CATS.map(c=>[c,eligible(c.id,t)]).filter(x=>x[1].length);
+  const [cat,all]=pool[Math.floor(rnd()*pool.length)],left=all.slice(),got=[];
+  while(got.length<3&&left.length){const x=left.splice(Math.floor(rnd()*left.length),1)[0];if(!got.some(y=>DESC[y]===DESC[x]))got.push(x)} /* 說明一樣的不同時出現 */
+  return {cat,subs:all.filter(x=>got.includes(x)).map(x=>x==='你是不是住在「」'?`你是不是住在「${t.outCity}」`:x)};
 }
 
-/* 稱號說明：顯示在最後一頁的稱號下方。要改文字改這裡就好 */
+/* 稱號說明：顯示在最後一頁的稱號下方。文字來源是「稱號說明文字_v3.md」 */
 const DESC={
- '全勤小小孩':'今年對外公開的場次，你每一場都到了',
- '場場不缺席':'公開場次去了九成以上',
- '認真上課的小小孩':'公開場次去了八成以上',
- '模範小小孩':'公開場次去了六成以上',
- '有空就來小小孩':'公開場次去了三成以上',
- '初次見面小小孩':'今年見了一次面，就是最好的開始',
- '資深小小孩':'一年見面 15 場以上',
- '縣市大滿貫':'今年有演出的縣市，你全部走過',
- '年初年末都在場':'第一場和最後一天的演出，你都在',
- '四季都見面':'春夏秋冬，每一季都有見到面',
- '年度首發小小孩':'今年的第一場演出，你就在現場',
- '年度完結篇':'今年最後一天的演出，你也在現場',
- '這不是順路':'每一場都在外縣市，你是專程去的',
- '回家路上小小孩':'最常見面的地方，就在你的出發地',
- '下次還是會去':'見過面了，還是想再見一次',
- '專一小小孩':'所有場次都在同一個縣市',
- '在地小小孩':'一半以上的場次在同一個縣市',
- '城市守護者':'在同一個縣市看了 8 場以上',
- '熟面孔':'在同一個縣市看了 5 場以上',
- '主場優勢':'最常去的縣市，就是你的出發地',
- '熟悉的陌生城市':'在同一個外縣市看了 3 場以上',
- '中部巡邏員':'在中部看了 3 場以上',
- '南部駐點小小孩':'在南部看了 3 場以上',
- '二訪不嫌多':'同一個縣市，去過兩個以上的場地',
- '縣市收集狂':'走過 10 個以上的縣市',
- '全台趴趴走':'走過 8 個以上的縣市',
- '跨縣市移動專家':'走過 5 個以上的縣市',
- '說走就走小小孩':'走過 3 個以上的縣市',
- '北漂追團人':'從南部出發，在北部看了 3 場以上',
- '東漂小小孩':'從西部出發，在東部看了 2 場以上',
- '跨區打卡達人':'北、中、南、東都有你的足跡',
- '南北奔波組':'北部和南部的場次，你都去了',
- '交通費贊助商':'在外縣市看了 8 場以上',
- '高鐵熟客':'在外縣市看了 5 場以上',
- '外縣市觀光客':'每一場都在出發地以外的縣市',
- '不在家協會會員':'看了 10 場以上，走過 5 個以上縣市',
- '追團導航王':'去過 5 個以上不同的場地',
- '來都來了組':'走過 3 個以上的縣市',
- '全年無休小小孩':'12 個月，每個月都有見到面',
- '追團行事曆管理員':'有 10 個以上的月份見到面',
- '人在上班，心在演出':'有 6 個以上的月份見到面',
- '月月見面組':'連續 6 個月以上都有見面',
- '不見不散小小孩':'連續 3 個月以上都有見面',
- '週末失蹤人口':'有 8 個以上的週末在看演出',
- '週末行程管理大師':'有 6 個以上的週末在看演出',
- '連假不在家':'有 2 個以上的連假在看演出',
- '月底衝刺小小孩':'21 日以後的場次，去了 3 場以上',
- '月初月末都見面':'同一個月，月初和月底都見到面',
- '一直都在':'一年分四季，有三季以上見到面',
- '從春天陪到冬天':'上半年和下半年，都有見到面',
- '年度鐵粉':'一年見面 10 場以上',
- '穩定交作業':'一年見面 5 場以上',
- '只要有空就出現':'有空的日子，你都留給了演出',
- '年度開場嘉賓':'今年的第一場演出，你就在現場',
- '年末壓軸小小孩':'今年最後一天的演出，你也在現場',
- '一月開張，十二月收工':'1 月和 12 月都有見到面',
- '今年也沒缺席':'年初和年末，都有見到面',
- '這堂課我有來':'今年見面 3 場以上',
- '小男孩召喚成功':'今年見了兩次面',
+ '全勤小小孩':'今年所有公開演出，你每一場都到了。',
+ '場場不缺席':'今年公開場次出席率達 90% 以上。',
+ '資深小小孩':'今年公開場次出席率達 80% 以上。',
+ '模範小小孩':'今年公開場次出席率達 70% 以上。',
+ '努力到場的小小孩':'今年公開場次出席率達 60% 以上。',
+ '有空就來小小孩':'今年公開場次出席率達 30% 以上。',
+ '偶爾來報到':'今年參加 5～14 場演出。',
+ '初次見面小小孩':'今年只參加 1 場演出。',
+ '下半年才入坑':'9 月以後才參加第一場演出，追團生活正式展開。',
+ '追到出海':'今年至少參加 1 場離島演出。',
+ '縣市大滿貫':'今年有舉辦演出的縣市，你全部都走過。',
+ '年初年末都在場':'今年第一場和最後一場演出，你都在。',
+ '四季都見面':'春、夏、秋、冬，每一季都有見到面。',
+ '年度首發小小孩':'今年第一場公開演出，你就在現場。',
+ '這不是順路':'參加的每一場演出，都在出發地以外的縣市。',
+ '回家路上小小孩':'最常參加演出的縣市，就是你的出發地。',
+ '生活重心很明顯':'今年參加 30 場以上演出。',
+ '你是不是不用上班':'今年參加 50 場以上演出。',
+ '專一小小孩':'今年參加的所有場次，都在同一個縣市。',
+ '在地小小孩':'超過一半的演出，都在同一個縣市。',
+ '城市守護者':'在同一個縣市看了 8 場以上。',
+ '熟面孔':'在同一個縣市看了 3 場以上。',
+ '主場優勢':'最常去的演出縣市，就是你的出發地。',
+ '熟悉的陌生城市':'在同一個外縣市看了 3 場以上。',
+ '中部巡邏員':'在中部地區看了 3 場以上。',
+ '南部駐點小小孩':'在南部地區看了 3 場以上。',
+ '二訪不嫌多':'在同一個縣市，去過 2 個以上不同演出場地。',
+ '城市巡迴固定班底':'在各個縣市共看了 10 場以上。',
+ '你是不是住在「」':'同一個演出縣市參加過 5 場以上，且不與出發地相同。',
+ '追團行事曆管理員':'有 10 個以上的月份見到面。',
+ '人在上班，心在演出':'有 6 個以上的月份見到面。',
+ '不見不散小小孩':'連續 3 個月以上都有見面。',
+ '週末行程管理大師':'有 6 個以上不同週末在看演出。',
+ '週末失蹤人口':'有 8 個以上不同週末在看演出。',
+ '連假不在家':'有 2 個以上的國定連假在看演出。',
+ '年底衝刺小小孩':'12 月的場次，去了 3 場以上。',
+ '從春天陪到冬天':'上半年和下半年，都有見到面。',
+ '年度鐵粉':'一年見面 20場以上。',
+ '資深追團人':'一年見面 15場以上。',
+ '穩定出席':'一年見面 10場以上。',
+ '只要有空就出現':'至少有 4 個月份，每個月都參加過 1 場以上演出。',
+ '月月都有安排':'連續 6 個月都有參加演出。',
+ '月底衝刺小小孩':'參加過 3 場以上月底舉辦的演出。',
+ '連假固定班底':'同一個國定連假期間，參加過 2 場以上演出。',
+ '行事曆沒有空白':'連續 12 個月都有參加演出。',
+ '縣市收集狂':'走過 10 個以上不同縣市。',
+ '全台趴趴走':'走過 8 個以上不同縣市。',
+ '跨縣市移動專家':'走過 5 個以上不同縣市。',
+ '說走就走小小孩':'走過 3 個以上不同縣市。',
+ '北漂追團人':'從南部出發，在北部看了 3 場以上。',
+ '東漂小小孩':'從西部出發，在東部看了 2 場以上。',
+ '跨區打卡達人':'北、中、南、東四個區域都有你的足跡。',
+ '南北奔波組':'北部和南部的場次，你都去了。',
+ '外縣市觀光客':'參加的每一場演出，都在出發地以外的縣市。',
+ '追團追到海的另一邊':'參加過離島演出，而且本島也有多場足跡。',
+ '地圖邊界只是參考':'參加過北、中、南、東及離島地區的演出。',
+ '島嶼收集家':'參加過 2 個以上不同離島地區的演出。',
+ '年度開場嘉賓':'今年第一場公開演出，你就在現場。',
+ '年末壓軸小小孩':'今年最後一場公開演出，你也在現場。',
+ '一月開張，十二月收工':'1 月和 12 月都有見到面。',
+ '今年也沒缺席':'今年至少有參加 1 場演出。',
+ '老朋友見面會':'今年參加過 10 場以上演出。',
+ '說好下次見':'至少連續 3 個月都有參加演出。',
+ '你真的又來了':'同一個月參加過 3 場以上演出。',
+ '不用約也會到':'今年參加過 5 場以上演出。',
+ '下次還是會去':'今年參加過 10 場以上演出。',
+ '從頭到尾都在':'同時參加今年第一場及最後一場演出。',
+ '見面不用理由':'今年參加過 3 場以上演出。',
+ '明年也要見':'參加過第四季的演出。',
+ '真的沒有在開玩笑':'參加全年全部公開演出。',
 };
+const descOf=x=>DESC[x]||DESC['你是不是住在「」'];
 
 /* 「每月見面」那一頁的兩句話。byM＝12 個月各去了幾場（總共至少 2 場） */
 function monthText(byM){
@@ -461,6 +492,13 @@ const SOUND=(()=>{let ac=null,mix=null,on=true,lv=1,cb=null,cel=null,cg=null,ask
  const CLICK={tap:()=>note(520,0,.1,.8,'sine',760),
   on:()=>{note(660,0,.09,.8,T);note(990,.06,.16,.8,T)},
   off:()=>note(520,0,.13,.7,T,330),
+  /* 選出發地：兩把金屬劍相擊。極短的摩擦＋撞擊＋約 3 kHz 的清亮餘音，每次音高略有不同 */
+  pick:()=>{const k=.96+Math.random()*.08,h=.035;
+   hiss(0,.06,.8,4600*k,3400*k,mix,.7);hiss(h,.1,3,3100*k,2700*k,mix,.04);hiss(h,.05,1.1,6200,4200,mix,.05);
+   /* [頻率, 長度, 音量]：前兩個是主要餘音，差一點點會有金屬的顫動感 */
+   [[3190,.95,.8],[3212,.7,.3],[1370,.42,.09],[1930,.16,.22],[2680,.14,.3],[3840,.5,.17],[4460,.6,.17],[4930,.4,.1],[5290,.42,.14],[6090,.3,.07],[7350,.12,.08]].forEach(([f,l,v])=>note(f*k,h,l,v))},
+  /* 還沒選就按送出：遊戲的提醒聲 */
+  warn:()=>{note(392,0,.11,.6,'square');note(294,.12,.2,.6,'square')},
   start:()=>[523,659,784,1047].forEach((f,i)=>note(f,i*.075,.26,.8,T)),
   send:()=>[523,659,784,1047,1319].forEach((f,i)=>note(f,i*.085,i===4?.6:.3,.8,T))};
  /* 回顧畫面，b＝這一頁專用的輸出，換頁時會淡出 */
@@ -493,12 +531,12 @@ const SOUND=(()=>{let ac=null,mix=null,on=true,lv=1,cb=null,cel=null,cg=null,ask
 
 /* ---------- 背景音樂 ----------
    Flowerbed Fields，作者 Zane Little Music，CC0：https://opengameart.org/content/flowerbed-fields-loop
-   音檔前後各多接 0.5 秒，循環點設在中間，重播時不會有空隙 */
-const BGM_SRC='audio/flowerbed-fields.m4a',BGM_LEN=105.931043;
+   v2 音檔加大音量並切掉手機喇叭放不出來的低音；音檔前後各多接 0.5 秒，循環點設在中間，重播時不會有空隙 */
+const BGM_SRC='audio/flowerbed-fields_v2.m4a',BGM_LEN=105.931043;
 const AUDIO=(()=>{
  const st={music:true,sfx:true,vol:50};try{Object.assign(st,JSON.parse(localStorage.getItem('recap-audio')||'{}'))}catch(e){}
  let started=false,loading=false,buf=null,src=null,g=null,el=null;
- const level=()=>st.music?st.vol/100:0;
+ const level=()=>st.music?Math.sqrt(st.vol/100):0; /* 開根號：音量 50 時在手機喇叭上也聽得到 */
  function sync(first){
   if(g)g.gain.setTargetAtTime(level(),SOUND.ctx().currentTime,first?.6:.05);
   if(el){el.volume=level();level()?el.play().catch(()=>{}):el.pause()}
@@ -515,7 +553,7 @@ const AUDIO=(()=>{
  return {st,apply,start(){if(started)return;started=true;EV.forEach(k=>addEventListener(k,wake,true));apply();SOUND.loadCheer()}};
 })();
 
-addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SOUND.click(b.id==='start'?'start':b.id==='send'?'send':b.classList.contains('show')?(b.getAttribute('aria-pressed')==='true'?'off':'on'):b.classList.contains('chip')?'on':'tap')},true);
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SOUND.click(b.id==='start'?'start':b.id==='send'?(origin===null?'warn':'send'):b.classList.contains('show')?(b.getAttribute('aria-pressed')==='true'?'off':'on'):b.classList.contains('chip')?'pick':'tap')},true);
 
 /* ---------- 換頁 ---------- */
 const ORDER=['home','h1','h2','from','story','final'],CUE={home:'',h1:'blue',h2:'green',from:'rose',final:'blue'};
@@ -543,7 +581,7 @@ function counts(){$$('.cnt').forEach(e=>{const n=picked.size;if(e.dataset.n!==St
 addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
   const s=e.target.closest('.show');if(s){const i=+s.dataset.i,on=!picked.has(i);on?picked.add(i):picked.delete(i);s.setAttribute('aria-pressed',on);counts();return}
-  const c=e.target.closest('.chip');if(c){origin=c.dataset.c;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('#mini .cty').forEach(p=>p.classList.toggle('sel',p.dataset.c===origin));$('#send').disabled=false;counts()}
+  const c=e.target.closest('.chip');if(c){origin=c.dataset.c;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('#mini .cty').forEach(p=>p.classList.toggle('sel',p.dataset.c===origin));$('#send').removeAttribute('aria-disabled');counts()}
 });
 $('#start').onclick=()=>{fx(70);go('h1')};
 
@@ -564,12 +602,14 @@ $('#start').onclick=()=>{fx(70);go('h1')};
 /* ---------- 地圖 ---------- */
 const mapPaths=()=>Object.entries(DATA.map).map(([c,d])=>`<path class="cty" data-c="${c}" d="${d}"/>`).join('');
 const FULL=[-4,14,520,690];
+/* 場地都不公開：地圖上只放一個問號 */
+const mystery=()=>`<div class="mapbox mystery"><svg viewBox="122 -12 384 714" role="img" aria-label="台灣地圖上有一個問號，場地沒有公開"><defs><radialGradient id="qh"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${mapPaths()}<circle class="halo" cx="325" cy="335" r="185" fill="url(#qh)"/><g class="q"><text x="325" y="452">?</text></g></svg></div>`;
 
 /* ---------- 出發地 ---------- */
 const grp=r=>`<div class="grp"><span>${r.length>1?r:r+'部'}</span><div class="chips">${Object.keys(REGION).filter(c=>REGION[c]===r).map(c=>`<button class="chip" aria-pressed="false" data-c="${c}">${c}</button>`).join('')}</div></div>`;
 $('#from').innerHTML=`<div class="col in"><h2>你的追星出發地</h2></div>
-<div class="col pickc">${['北','中','南'].map(grp).join('')}<div class="lower"><div>${['東','離島'].map(grp).join('')}<div class="grp"><span></span><div class="chips"><button class="chip" aria-pressed="false" data-c="">不指定出發地</button></div></div></div><svg id="mini" viewBox="${FULL.join(' ')}" aria-hidden="true">${mapPaths()}</svg></div></div>
-<div class="send"><div class="bar"><div><button class="glass round" data-go="h2" aria-label="回上一頁">${ICON.l}</button><button class="glass grow" id="send" disabled>送出，看我的追團足跡</button></div></div><p class="small" id="warn"></p></div>`;
+<div class="col pickc">${['北','中','南'].map(grp).join('')}<div class="lower"><div>${['東','離島'].map(grp).join('')}<button class="chip any" aria-pressed="false" data-c="">不指定出發地</button></div><svg id="mini" viewBox="${FULL.join(' ')}" aria-hidden="true">${mapPaths()}</svg></div></div>
+<div class="send"><div class="bar"><div><button class="glass round" data-go="h2" aria-label="回上一頁">${ICON.l}</button><button class="glass grow" id="send" aria-disabled="true">送出，看我的追團足跡</button></div></div><p class="small" id="warn"></p></div>`;
 counts();
 
 /* ---------- 移動路線 ---------- */
@@ -647,7 +687,7 @@ function story(){
   L.push({c:'rose',ms:5600,snd:['memo',n===1?1:2],h:n===1?`<h2>今年唯一的一場，<br>你記得很清楚</h2>${memo(first,'唯一一場','vocal',-2,.3)}`:`<h2>2026 與小男孩相會</h2>${memo(first,'今年第一次見面','vocal',-2.5,.3)}${memo(last,'最近一次見面','guitarB',2,.9)}`});
   if(n>1)L.push({c:'green',ms:5600,snd:['bars',byM.map(v=>v/mx)],h:`<h2>${monthText(byM)[0]}</h2><div class="eq num">${byM.map((v,i)=>`<div class="${v?'h':''}" style="--i:${i};--h:${v?26+v/mx*62:0}"><i></i>${i+1}</div>`).join('')}</div><p>${monthText(byM)[1]}</p>`});
   if(t.m)L.push({c:'blue',map:1,h:`<h2>你的追團足跡</h2><p class="line"></p><div class="mapbox"></div>`});
-  else L.push({c:'blue',ms:4600,snd:['secret'],h:`<h2>今年的足跡，<br>地圖上找不到</h2><p style="margin-top:12px">場地沒有公開，你們知道就好</p><div class="hero" style="margin-top:30px">${figure('drums')}</div>`});
+  else L.push({c:'blue',ms:5600,snd:['secret'],h:`<h2>今年的足跡，<br>地圖上找不到</h2><p style="margin-top:12px">場地沒有公開，你們知道就好</p>${mystery()}`});
   if(Math.round(t.km)>0)L.push({c:'green',ms:5200,snd:['drive'],h:`<h2>追團奔波足跡</h2><div class="km num">累積了<b class="cu">0</b>公里</div><div class="road"><svg viewBox="-19 -22 38 24">${VAN}</svg></div>`,go:e=>countUp($('.cu',e),Math.round(t.km),1100)});
   L.push({c:'',ms:7500,party:1,cheer:!t.m, /* 沒有足跡地圖時，歡呼改在這一頁 */snd:['title',subs.length],h:`<p>你的小小孩稱號是</p><h2 class="cat">${cat.name}</h2><div class="hero">${figure(cat.role)}</div>${subsHtml(subs)}<p style="margin-top:16px">${cat.line}</p>`});
   $('#story').innerHTML=`<div class="prog" aria-hidden="true">${L.map(()=>'<i></i>').join('')}</div>${L.map(x=>`<div class="slide ${x.c?'':''}">${x.h}</div>`).join('')}<div id="ctl"><button class="glass round" data-s="prev" aria-label="上一張">${ICON.l}</button><button class="glass round" data-s="pause" aria-label="暫停">${ICON.pause}</button><button class="glass" data-s="next">下一張</button></div>`;
@@ -673,17 +713,21 @@ function final(){
   const {t,cat,subs,sel}=result,box=(k,v,c='',w='')=>`<div class="panel ${w}"><dt>${k}</dt><dd class="${c} num">${v}</dd></div>`;
   const again='<button class="glass" id="replay">重看回顧</button>';
   $('#final').innerHTML=`<div class="wrap in"><h1>2026 追團足跡</h1>
-  <div class="duo ${t.m?'':'solo'}" style="--i:1"><div class="left">${t.m?'<div class="mapbox"></div>':'<div class="arrive panel"><b>場地沒有公開，地圖上找不到</b></div>'}</div>
+  <div class="duo" style="--i:1"><div class="left">${t.m?'<div class="mapbox"></div>':mystery()}</div>
   <div><dl class="stats">${box('參加演出',t.n+' <small>場</small>','n')}${t.m?box('走過縣市',t.nC+' <small>個</small>','n'):''}${box('有見面的月份',t.months.length+' <small>個月</small>','n')}${Math.round(t.km)>0?box('追團奔波足跡',Math.round(t.km).toLocaleString()+' <small>公里</small>','n'):''}</dl>${again}</div></div>
-  <div style="--i:2"><div class="tcard panel"><div class="top">${figure(cat.role)}<div><p style="font-size:14.5px">我的小小孩稱號</p><p class="cat" style="animation:none">${cat.name}</p><p class="ln">${cat.line}</p></div></div><ul class="tl">${subs.map((x,i)=>`<li style="--i:${i}"><b>${x}</b><span>${DESC[x]}</span></li>`).join('')}</ul></div></div>
+  <div style="--i:2"><div class="tcard panel"><div class="top">${figure(cat.role)}<div><p style="font-size:14.5px">我的小小孩稱號</p><p class="cat" style="animation:none">${cat.name}</p><p class="ln">${cat.line}</p></div></div><ul class="tl">${subs.map((x,i)=>`<li style="--i:${i}"><b>${x}</b><span>${descOf(x)}</span></li>`).join('')}</ul></div></div>
   <div class="share" style="--i:3"><button class="sbtn ig" data-share="Instagram">${LOGO.ig}分享到 Instagram</button><button class="sbtn fb" data-share="Facebook">${LOGO.fb}分享到 Facebook</button><p id="note" role="status"></p></div>
   <p class="small" style="margin-top:8px">粉絲自製的非官方網站，不代表樂團立場<br>地點與里程資料 © OpenStreetMap 貢獻者</p></div>`;
   go('final');$('#final').scrollTop=0;
   if(t.m){FJ&&FJ.stop();const L=$('#final .left'),far=[t.origin&&DATA.hp[t.origin],...t.known.map(s=>DATA.vp[s.v])].some(p=>p&&p[0]<100);L.style.minHeight=Math.round(L.clientWidth*714/(far?518:384))+'px';FJ=Journey($('#final .mapbox'),null,t,null,true)}
+  else{const L=$('#final .left');L.style.minHeight=Math.round(L.clientWidth*714/384)+'px'}
   $('#replay').onclick=()=>story();
   $$('[data-share]').forEach(b=>b.onclick=()=>{$('#note').textContent=`分享到 ${b.dataset.share} 的功能準備中`});
 }
+/* 遊戲式提示：彈出後往上飄並淡出，不用按確認；連按會重新出現 */
+function hint(x){$('#hint')?.remove();const e=document.createElement('div');e.id='hint';e.setAttribute('role','alert');e.innerHTML=`<b>${x}</b>`;e.onanimationend=v=>v.target===e&&e.remove();document.body.append(e)}
 $('#send').onclick=()=>{
+  if(origin===null){hint('請選擇你的追星出發地！');return}
   record();
   const sel=DATA.shows.filter(s=>picked.has(s.i));
   if(!sel.length){$('#story').innerHTML=`<div class="slide on"><h2>今年還沒見到面</h2><div class="hero" style="margin:24px 0">${figure('vocal')}</div><p>沒關係，2027 年舞台前見</p></div>`;go('story');cue('green');setTimeout(()=>SOUND.scene('bye'),600);return}
