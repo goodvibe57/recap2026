@@ -45,6 +45,16 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 .edge{position:fixed;left:0;width:100%;height:14px;z-index:999;pointer-events:none;background-color:#9C3B18;transition:background-color .9s ease;-webkit-mask-image:linear-gradient(to right,transparent,transparent);mask-image:linear-gradient(to right,transparent,transparent)}
 .edge.t{top:0}.edge.b{bottom:0;background-color:#7D1A10}
 
+/* 聲音按鍵與面板 */
+#aud{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:max(14px,calc(50vw - 300px));z-index:40}
+/* 聲音按鍵只放在第一頁 */
+body:not([data-page=home]) #aud{display:none}
+#aud .glass.round{width:44px;min-height:44px}#aud .glass svg{width:23px;height:23px;stroke-width:2.2}#aud .x{display:none}#aud.off .x{display:inline}#aud.off .w{display:none}
+#apan{position:absolute;right:0;top:54px;width:268px;padding:8px 18px 16px;border-radius:20px;background:#fff;color:#3a1a14;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}#apan[hidden]{display:none}
+.sw{padding:0;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;font-size:17px;text-align:left}.sw i{width:50px;height:30px;border-radius:99px;background:#b9aaa6;position:relative;transition:background .2s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw[aria-checked=true] i{background:#0B7A68}.sw[aria-checked=true] i::after{transform:translateX(20px)}
+.vl{display:flex;justify-content:space-between;font-size:17px;padding-top:9px;border-top:1px solid #e6dcd9}.vr{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin-top:6px}.vr button{height:44px;border-radius:50%;background:#f1e8e5;font-size:25px;line-height:1}.vr input{width:100%;min-width:0;height:44px;margin:0;accent-color:#0B7A68}
+#apan button:focus-visible{outline-color:#0B7A68}
+
 /* 玻璃按鍵 */
 .glass{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 28px;border-radius:999px;font-size:19px;white-space:nowrap;isolation:isolate;
  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1) 55%,rgba(255,255,255,.16));
@@ -75,6 +85,9 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 @keyframes ping{from{transform:none;opacity:.85}to{transform:scale(1.32,1.75);opacity:0}}
 #start{min-height:76px;font-size:27px;padding:0 40px 0 34px;animation:ready 1.24s ease-in-out infinite alternate}#start svg{width:26px;height:26px;fill:currentColor;stroke-width:2}
 #start:active{animation:none}@keyframes ready{to{scale:1.045}}
+/* 引導點擊的小按鍵：點了音樂就開始，之後淡出。不點也可以直接按「開始回顧」 */
+#ready{position:absolute;left:50%;bottom:calc(100% + 20px);z-index:2;min-height:40px;padding:0 18px;border-radius:999px;font-size:16px;white-space:nowrap;color:#fff;background:rgba(255,255,255,.16);transform:translateX(-50%);transition:opacity .5s,visibility 0s .5s;animation:nudge 1.24s ease-in-out infinite alternate}
+#ready.done{opacity:0;visibility:hidden;pointer-events:none}@keyframes nudge{to{translate:0 -4px}}
 #home h1{font-size:clamp(33px,9.6vw,50px);text-shadow:0 3px 18px rgba(0,0,0,.28)}
 #home .yr{display:block;font-size:clamp(92px,29vw,150px);line-height:.98;letter-spacing:-.02em}
 #home .yr span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.5,.4,1) backwards,bob 1.24s ease-in-out infinite alternate}
@@ -212,9 +225,10 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 #final .act{display:flex;gap:10px;justify-content:center;margin:0 0 18px}#final .act .glass{padding:0 22px;font-size:17px;min-height:50px}
 #final .small{text-align:center;margin-top:22px}
 @media(min-width:900px){#final .wrap{max-width:680px}.share{grid-template-columns:1fr 1fr}}
+@media(max-height:820px){#home .ttl{padding-bottom:68px}#ready{bottom:calc(100% + 16px);min-height:38px}}
 @media(max-height:760px){#from h2{margin-bottom:8px;font-size:23px}.chip{min-height:36px}.chips{gap:5px}.grp{margin-bottom:5px}.grp>span{padding-top:7px}}
 @media(max-height:700px){.eq{height:30vh}.hero{height:27vh}#home .yr{font-size:84px}#home h1{font-size:30px}}
-@media(max-width:380px){.pick h2{font-size:25px}.pick .sub{font-size:13px}.chip{padding:0 8px;font-size:14.5px}.chips{gap:5px}}
+@media(max-width:380px){#aud{top:calc(env(safe-area-inset-top) + 8px);right:10px}#aud .glass.round{width:38px;min-height:38px}#apan{top:46px}.pick h2{font-size:25px}.pick .sub{font-size:13px}.chip{padding:0 8px;font-size:14.5px}.chips{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -224,7 +238,7 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 <main>
 <section class="page on" id="home">
   <div class="col in ttl"><h1><span class="yr" aria-label="2026"><span>2</span><span>0</span><span>2</span><span>6</span></span>你和小男孩一起<br>去了哪些地方？</h1></div>
-  <div class="go"><button class="glass big" id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>開始回顧</button></div>
+  <div class="go"><button id="ready">I'm ready!</button><button class="glass big" id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>開始回顧</button></div>
   <div class="low"><div class="band" id="band" aria-hidden="true"></div><p class="small">粉絲自製的非官方網站，不代表樂團立場</p></div>
 </section>
 <section class="page pick" id="h1"></section>
@@ -233,6 +247,8 @@ body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from]
 <section class="page" id="story" aria-live="off"></section>
 <section class="page" id="final"></section>
 </main>
+<div id="aud"><button class="glass round" id="abtn" aria-label="聲音設定" aria-expanded="false" aria-controls="apan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<div id="apan" hidden><button class="sw" role="switch" data-k="music">背景音樂<i></i></button><button class="sw" role="switch" data-k="sfx">音效<i></i></button><div class="vl"><span>音量</span><span class="num" id="avn"></span></div><div class="vr"><button data-v="-10" aria-label="小聲一點">−</button><input id="avol" type="range" min="0" max="100" step="5" aria-label="音量"><button data-v="10" aria-label="大聲一點">＋</button></div></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="edge t" aria-hidden="true"></div><div class="edge b" aria-hidden="true"></div>
 
@@ -432,9 +448,11 @@ const fx=(()=>{const c=$('#fx'),g=c.getContext('2d');let p=[],on=false,W,H;const
 /* ---------- 音效 ----------
    全部用程式即時產生，不需要音檔。VOL 是音量（0～1），設成 0 就沒有聲音 */
 const VOL=.22;
-const SOUND=(()=>{let ac=null,bus=null,nb=null,lastTick=0;
- const ctx=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!ac&&A)ac=new A();return ac};
- const note=(f,at,len,v=1,type='sine',to=f,out=ac.destination)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.005+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(VOL*v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.03)};
+/* 觀眾歡呼：真人錄音 Crowd Cheer（Freesound 324892，CC0），CHEER 是音量 */
+const CHEER_SRC='audio/crowd-cheer.m4a',CHEER=.6,CHEER_FADE=1.5; /* CHEER_FADE：換頁時淡出的秒數 */
+const SOUND=(()=>{let ac=null,mix=null,on=true,lv=1,cb=null,cel=null,cg=null,asked=false,cft=0,bus=null,nb=null,lastTick=0;
+ const ctx=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!ac&&A){ac=new A();mix=ac.createGain();mix.connect(ac.destination)}return ac};
+ const note=(f,at,len,v=1,type='sine',to=f,out=mix)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.005+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(VOL*v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.03)};
  const hiss=(at,len,v,f0,f1,out,peak=.45)=>{if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+.005+at;s.buffer=nb;s.loop=true;b.type='bandpass';b.Q.value=.9;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(VOL*v,t+len*peak);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(b).connect(g).connect(out);s.start(t);s.stop(t+len+.03)};
  const P=[523,587,659,784,880,1047,1175,1319,1568,1760,2093]; /* 音階：C 大調五聲音階 */
@@ -461,10 +479,40 @@ const SOUND=(()=>{let ac=null,bus=null,nb=null,lastTick=0;
   final:b=>chord(b,[523,659,784],.1,.9,.32)||note(1047,.3,.9,.4,T,undefined,b),
   bye:b=>{note(784,.3,.4,.5,T,undefined,b);note(659,.6,.7,.5,T,undefined,b)}};
  return {ctx,
-  click(k){if(!VOL||!ctx())return;try{if(ac.state==='running')CLICK[k]();else ac.resume().then(()=>CLICK[k]()).catch(()=>{})}catch(e){}},
-  scene(k,x){if(!VOL||!ac||ac.state!=='running'||document.hidden)return;if(k==='tick'){const n=performance.now();if(n-lastTick<75)return;lastTick=n}
-   try{if(!bus){bus=ac.createGain();bus.connect(ac.destination)}SCENE[k](bus,x)}catch(e){}},
-  cut(){if(!bus)return;const b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.04);setTimeout(()=>b.disconnect(),400)}};
+  set(o,level){on=o;lv=level;if(ctx())mix.gain.setTargetAtTime(level,ac.currentTime,.03)},
+  click(k){if(!VOL||!ctx())return;try{const f=()=>on&&CLICK[k]();if(ac.state==='running')f();else ac.resume().then(f).catch(()=>{})}catch(e){}},
+  scene(k,x){if(!VOL||!on||!ac||ac.state!=='running'||document.hidden)return;if(k==='tick'){const n=performance.now();if(n-lastTick<75)return;lastTick=n}
+   try{if(!bus){bus=ac.createGain();bus.connect(mix)}SCENE[k](bus,x)}catch(e){}},
+  /* 歡呼：先載入，彩帶噴出時播放；換頁時慢慢淡出 */
+  async loadCheer(){if(asked||!ctx())return;asked=true;try{const r=await fetch(CHEER_SRC);if(!r.ok)throw 0;const d=await r.arrayBuffer();cb=await new Promise((a,b)=>ac.decodeAudioData(d,a,b))}catch(e){cel=new Audio(CHEER_SRC)}},
+  cheer(){if(!on||document.hidden)return;if(cel){clearInterval(cft);cel.volume=Math.min(1,CHEER*lv);cel.currentTime=0;cel.play().catch(()=>{});return}
+   if(!cb||ac.state!=='running')return;const s=ac.createBufferSource();cg=ac.createGain();cg.gain.value=CHEER;s.buffer=cb;s.connect(cg).connect(mix);s.start()},
+  cut(){if(cg){const t=ac.currentTime;cg.gain.setValueAtTime(CHEER,t);cg.gain.linearRampToValueAtTime(0,t+CHEER_FADE);cg=null}
+   if(cel&&!cel.paused){clearInterval(cft);const v=cel.volume,t=performance.now();cft=setInterval(()=>{const u=(performance.now()-t)/1000/CHEER_FADE;if(u>=1){clearInterval(cft);cel.pause()}else cel.volume=v*(1-u)},40)}if(!bus)return;const b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.04);setTimeout(()=>b.disconnect(),400)}};
+})();
+
+/* ---------- 背景音樂 ----------
+   Flowerbed Fields，作者 Zane Little Music，CC0：https://opengameart.org/content/flowerbed-fields-loop
+   音檔前後各多接 0.5 秒，循環點設在中間，重播時不會有空隙 */
+const BGM_SRC='audio/flowerbed-fields.m4a',BGM_LEN=105.931043;
+const AUDIO=(()=>{
+ const st={music:true,sfx:true,vol:50};try{Object.assign(st,JSON.parse(localStorage.getItem('recap-audio')||'{}'))}catch(e){}
+ let started=false,loading=false,buf=null,src=null,g=null,el=null;
+ const level=()=>st.music?st.vol/100:0;
+ function sync(first){
+  if(g)g.gain.setTargetAtTime(level(),SOUND.ctx().currentTime,first?.6:.05);
+  if(el){el.volume=level();level()?el.play().catch(()=>{}):el.pause()}
+ }
+ function run(){const ac=SOUND.ctx();if(!buf||src)return;g=ac.createGain();g.gain.value=0;g.connect(ac.destination);src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.25;src.loopEnd=.25+BGM_LEN;src.connect(g);src.start(0,.5);sync(true)}
+ async function load(){if(loading||!started||!level())return;loading=true;
+  try{const r=await fetch(BGM_SRC);if(!r.ok)throw 0;const d=await r.arrayBuffer();buf=await new Promise((a,b)=>SOUND.ctx().decodeAudioData(d,a,b));run()}
+  catch(e){ /* 直接從電腦打開檔案時不能用 fetch，改用一般播放 */ el=new Audio(BGM_SRC);el.loop=true;sync()}}
+ function apply(){if(SOUND.ctx())SOUND.set(st.sfx,Math.min(1.3,st.vol/50));sync();load();try{localStorage.setItem('recap-audio',JSON.stringify(st))}catch(e){}}
+ document.addEventListener('visibilitychange',()=>{const ac=started&&SOUND.ctx();if(!ac)return;if(document.hidden){ac.suspend();el&&el.pause()}else{ac.resume().catch(()=>{});sync()}});
+ /* 一進網頁就播。瀏覽器擋下時，第一次碰到畫面任何地方就開始 */
+ const EV=['touchend','pointerup','mousedown','keydown','click'];
+ const wake=()=>{const ac=SOUND.ctx();if(!ac)return;const ok=()=>{if(ac.state==='running'&&(!el||!el.paused||!level()))EV.forEach(k=>removeEventListener(k,wake,true))};if(el)sync();if(ac.state==='running')ok();else ac.resume().then(ok).catch(()=>{});setTimeout(ok,300)};
+ return {st,apply,start(){if(started)return;started=true;EV.forEach(k=>addEventListener(k,wake,true));apply();SOUND.loadCheer()}};
 })();
 
 addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SOUND.click(b.id==='start'?'start':b.id==='send'?'send':b.classList.contains('show')?(b.getAttribute('aria-pressed')==='true'?'off':'on'):b.classList.contains('chip')?'on':'tap')},true);
@@ -477,7 +525,7 @@ const FOOT={home:'#7D1A10','':'#BB5D20',blue:'#2C7AC0',green:'#668D57',rose:'#C0
 const EDGE={'':'#9C3B18',blue:'#184696',green:'#245C46',rose:'#91304A'};
 function cue(c){document.body.dataset.cue=c||'';const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;$('.edge.t').style.backgroundColor=e;$('.edge.b').style.backgroundColor=FOOT[document.body.dataset.page+(c||'')]||FOOT[c||'']||e;
   const m=document.createElement('meta');m.name='theme-color';m.content=e;$('meta[name=theme-color]').replaceWith(m)}
-function go(id){const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
+function go(id){const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;$('#apan').hidden=true;$('#abtn').setAttribute('aria-expanded',false);if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
 addEventListener('pointerdown',e=>{const b=e.target.closest('.glass');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}});
 
 /* ---------- 勾選頁 ---------- */
@@ -498,6 +546,20 @@ addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(c){origin=c.dataset.c;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('#mini .cty').forEach(p=>p.classList.toggle('sel',p.dataset.c===origin));$('#send').disabled=false;counts()}
 });
 $('#start').onclick=()=>{fx(70);go('h1')};
+
+/* ---------- 聲音面板 ---------- */
+(()=>{const box=$('#aud'),pan=$('#apan'),btn=$('#abtn'),st=AUDIO.st;
+ const draw=()=>{$$('.sw',pan).forEach(b=>b.setAttribute('aria-checked',st[b.dataset.k]));$('#avol').value=st.vol;$('#avn').textContent=st.vol;box.classList.toggle('off',!st.vol||(!st.music&&!st.sfx))};
+ const open=o=>{pan.hidden=!o;btn.setAttribute('aria-expanded',o)},set=v=>{st.vol=Math.max(0,Math.min(100,v));AUDIO.apply();draw()};
+ btn.onclick=()=>open(pan.hidden);
+ pan.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){st[b.dataset.k]=!st[b.dataset.k];AUDIO.apply();draw()}else set(st.vol+ +b.dataset.v)};
+ $('#avol').oninput=e=>set(+e.target.value);
+ addEventListener('pointerdown',e=>{if(!pan.hidden&&!e.target.closest('#aud'))open(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){open(false);btn.focus()}});
+ draw();AUDIO.start();
+ /* 聲音可以播放後（不論點了哪裡），小按鍵就完成任務 */
+ const ac=SOUND.ctx(),rd=$('#ready'),done=()=>setTimeout(()=>rd.classList.add('done'),120);rd.onclick=done;
+ if(ac){if(ac.state==='running')rd.classList.add('done');ac.addEventListener('statechange',()=>ac.state==='running'&&done())}})();
 
 /* ---------- 地圖 ---------- */
 const mapPaths=()=>Object.entries(DATA.map).map(([c,d])=>`<path class="cty" data-c="${c}" d="${d}"/>`).join('');
@@ -553,7 +615,7 @@ function Journey(box,line,t,done,still){
     if(at0){const x=(at0[0]-view[0])/z,y=(at0[1]-view[1])/z,w=tip.offsetWidth,h=tip.offsetHeight,l=Math.max(8,Math.min(W-w-8,x-w/2)),tp=Math.max(2,y-h-38);tip.style.transform=`translate(${l}px,${tp}px)`;tip.style.setProperty('--ax',Math.max(18,Math.min(w-18,x-l))+'px')}}
   function finish(){dead=true;cancelAnimationFrame(raf);view=[...FULL];hide();ring&&ring.remove();van.style.display='none';paint();
     if(!still){SOUND.scene('stamp');say(Object.keys(pinAt).length>1?'每個圖釘，都是你們見面的地方':'這個圖釘，就是你們見面的地方');const P=Object.values(pinAt).sort((a,b)=>a.p[1]-b.p[1]);P.forEach((g,i)=>{g.style.setProperty('--d',(i/P.length*.7).toFixed(2)+'s');g.classList.add('hop')});$$('.cty.vis',svg).forEach(c=>c.classList.add('shine'));
-      box.insertAdjacentHTML('beforeend',`<div class="stamp"><small>2026 追團達成</small><b>${n}<i>站</i></b><small>走過 ${t.nC} 個縣市</small></div>`);setTimeout(()=>{if(box.isConnected&&box.closest('.on'))fx(110)},900)}
+      box.insertAdjacentHTML('beforeend',`<div class="stamp"><small>2026 追團達成</small><b>${n}<i>站</i></b><small>走過 ${t.nC} 個縣市</small></div>`);setTimeout(()=>{if(box.isConnected&&box.closest('.on')&&document.body.dataset.page==='story'){fx(110);SOUND.cheer()}},900)}
     done&&done()}
   function skip(){if(dead)return;phase='skip';settle();box.classList.add('still');while(k<n){if(!stops[k].leg)depart();land();k++}finish()}
   function tick(now){if(dead)return;const dt=Math.min(60,now-(last||now));last=now;
@@ -587,14 +649,14 @@ function story(){
   if(t.m)L.push({c:'blue',map:1,h:`<h2>你的追團足跡</h2><p class="line"></p><div class="mapbox"></div>`});
   else L.push({c:'blue',ms:4600,snd:['secret'],h:`<h2>今年的足跡，<br>地圖上找不到</h2><p style="margin-top:12px">場地沒有公開，你們知道就好</p><div class="hero" style="margin-top:30px">${figure('drums')}</div>`});
   if(Math.round(t.km)>0)L.push({c:'green',ms:5200,snd:['drive'],h:`<h2>追團奔波足跡</h2><div class="km num">累積了<b class="cu">0</b>公里</div><div class="road"><svg viewBox="-19 -22 38 24">${VAN}</svg></div>`,go:e=>countUp($('.cu',e),Math.round(t.km),1100)});
-  L.push({c:'',ms:7500,party:1,snd:['title',subs.length],h:`<p>你的小小孩稱號是</p><h2 class="cat">${cat.name}</h2><div class="hero">${figure(cat.role)}</div>${subsHtml(subs)}<p style="margin-top:16px">${cat.line}</p>`});
+  L.push({c:'',ms:7500,party:1,cheer:!t.m, /* 沒有足跡地圖時，歡呼改在這一頁 */snd:['title',subs.length],h:`<p>你的小小孩稱號是</p><h2 class="cat">${cat.name}</h2><div class="hero">${figure(cat.role)}</div>${subsHtml(subs)}<p style="margin-top:16px">${cat.line}</p>`});
   $('#story').innerHTML=`<div class="prog" aria-hidden="true">${L.map(()=>'<i></i>').join('')}</div>${L.map(x=>`<div class="slide ${x.c?'':''}">${x.h}</div>`).join('')}<div id="ctl"><button class="glass round" data-s="prev" aria-label="上一張">${ICON.l}</button><button class="glass round" data-s="pause" aria-label="暫停">${ICON.pause}</button><button class="glass" data-s="next">下一張</button></div>`;
   S&&S.stop();S=player(L);go('story');S.show(0);
 }
 function player(L){
   let i=-1,el=0,last=0,paused=false,dead=false,j=null,mapDone=0;const sl=$$('.slide',$('#story')),pg=$$('.prog i'),btn=$('[data-s=pause]');
   function show(k){if(k<0)return;if(k>=L.length)return end();j&&j.stop();j=null;SOUND.cut();L[k].snd&&SOUND.scene(...L[k].snd);sl.forEach((s,x)=>{s.classList.toggle('on',x===k);s.classList.toggle('out',x<k)});i=k;el=0;mapDone=0;cue(L[k].c);pg.forEach((p,x)=>p.style.setProperty('--p',x<k?1:0));
-    if(paused)toggle();const e=sl[k];L[k].go&&L[k].go(e);if(L[k].map)j=Journey($('.mapbox',e),$('.line',e),result.t,()=>{mapDone=1});if(L[k].party)setTimeout(()=>i===k&&!dead&&fx(150),1150);$('[data-s=prev]').disabled=k===0;$('[data-s=next]').textContent=k===L.length-1?'看完整足跡':'下一張'}
+    if(paused)toggle();const e=sl[k];L[k].go&&L[k].go(e);if(L[k].map)j=Journey($('.mapbox',e),$('.line',e),result.t,()=>{mapDone=1});if(L[k].party)setTimeout(()=>{if(i===k&&!dead){fx(150);L[k].cheer&&SOUND.cheer()}},1150);$('[data-s=prev]').disabled=k===0;$('[data-s=next]').textContent=k===L.length-1?'看完整足跡':'下一張'}
   function toggle(){paused=!paused;if(j)j.paused=paused;btn.innerHTML=paused?ICON.play:ICON.pause;btn.setAttribute('aria-label',paused?'繼續':'暫停')}
   function end(){stop();final();SOUND.scene('final')}
   function stop(){dead=true;j&&j.stop();SOUND.cut()}
