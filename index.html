@@ -255,7 +255,12 @@ body:not([data-page=home]) #aud{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#hint{animation:hintstill 2.1s linear forwards!important}@keyframes hintstill{0%,85%{opacity:1}100%{opacity:0}}}
 /* ---------- Android 輕量模式 ---------- */
 .lite body,.lite .edge,.lite .stick{transition:none}
-.lite .beam{animation:none;transform:rotate(calc((var(--a) + var(--b))/2))}
+/* 光束改用小張圖片放大後轉動，只動位置、不重畫，負擔小 */
+.lite .beam{clip-path:none;background:none;will-change:transform}.lite .beam canvas{display:block;width:100%;height:100%}
+/* 出發地：選項與送出鍵上下分開，不會互相蓋住；放不下時選項區可以自己捲動 */
+.lite #from{overflow:hidden}.lite #from>.pickc{flex:1 1 0;min-height:0;width:calc(100% + 40px);max-width:520px;padding:0 20px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}.lite .send{position:relative;flex:none}
+.lite .tight .chip{min-height:33px;padding:0 9px;font-size:14px}.lite .tight .chips{gap:4px}.lite .tight .grp{margin-bottom:4px}.lite .tight .grp>span{padding-top:5px}.lite #from.tight h2{font-size:21px;margin-bottom:6px}
+.lite #pv img{-webkit-user-select:auto;user-select:auto}
 .lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.18) 55%,rgba(255,255,255,.25))}
 .lite .bar .grow{background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 86%,#fff),color-mix(in srgb,var(--deep) 88%,#000) 62%)}.lite .bar .round{background:color-mix(in srgb,var(--deep) 78%,transparent)}
 .lite #start{background:linear-gradient(180deg,#F0764A,#E4532B 55%,#EC6A3E)}
@@ -613,7 +618,12 @@ const ORDER=['home','h1','h2','from','story','final'],CUE={home:'',h1:'blue',h2:
 /* EDGE＝頂端、FOOT＝底部，都是照各頁畫面邊緣實際量到的顏色 */
 const FOOT={home:'#7D1A10','':'#BB5D20',blue:'#2C7AC0',green:'#668D57',rose:'#C0606A',fromrose:'#D36670',finalblue:'#509BDF'};
 const EDGE={'':'#9C3B18',blue:'#184696',green:'#245C46',rose:'#91304A'};
-function cue(c){document.body.dataset.cue=c||'';const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;$('.edge.t').style.backgroundColor=e;$('.edge.b').style.backgroundColor=FOOT[document.body.dataset.page+(c||'')]||FOOT[c||'']||e;
+/* Android 的光束圖片：換顏色時重畫一次 */
+const beams=LITE?$$('.beam').map(b=>{const c=document.createElement('canvas');c.width=120;c.height=320;b.append(c);return c.getContext('2d')}):[];
+function paintBeams(){if(!beams.length)return;const [r,g,b]=getComputedStyle(document.body).getPropertyValue('--beam').trim().replace(/^#(..)(..)(..)$/,(_,...h)=>h.slice(0,3).map(x=>parseInt(x,16)).join(' ')).match(/[\d.]+/g);
+  beams.forEach(x=>{const f=x.createLinearGradient(0,0,0,320);[[0,.75],[.55,.16],[.88,0]].forEach(([p,a])=>f.addColorStop(p,`rgba(${r},${g},${b},${a})`));x.clearRect(0,0,120,320);x.fillStyle=f;x.beginPath();x.moveTo(56.4,0);x.lineTo(63.6,0);x.lineTo(120,320);x.lineTo(0,320);x.fill()})}
+paintBeams();
+function cue(c){document.body.dataset.cue=c||'';paintBeams();const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;$('.edge.t').style.backgroundColor=e;$('.edge.b').style.backgroundColor=FOOT[document.body.dataset.page+(c||'')]||FOOT[c||'']||e;
   const m=document.createElement('meta');m.name='theme-color';m.content=e;$('meta[name=theme-color]').replaceWith(m)}
 function go(id){fx.clear();const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;$('#apan').hidden=true;$('#abtn').setAttribute('aria-expanded',false);if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
 addEventListener('pointerdown',e=>{const b=e.target.closest('.glass');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}});
@@ -662,6 +672,11 @@ const grp=r=>`<div class="grp"><span>${r.length>1?r:r+'部'}</span><div class="c
 $('#from').innerHTML=`<div class="col in"><h2>你的追星出發地</h2></div>
 <div class="col pickc">${['北','中','南'].map(grp).join('')}<div class="lower"><div>${['東','離島'].map(grp).join('')}<button class="chip any" aria-pressed="false" data-c="">不指定出發地</button></div><svg id="mini" viewBox="${FULL.join(' ')}" aria-hidden="true">${mapPaths()}</svg></div></div>
 <div class="send"><div class="bar"><div><button class="glass round" data-go="h2" aria-label="回上一頁">${ICON.l}</button><button class="glass grow" id="send" aria-disabled="true">送出，看我的追團足跡</button></div></div><p class="small" id="warn"></p></div>`;
+/* Android：選項放不下時，先縮小地圖、再縮小按鍵，讓「不指定出發地」留在畫面內 */
+if(LITE){const f=$('#from'),b=$('.pickc',f),low=$('.lower',f),over=()=>b.scrollHeight-b.clientHeight;
+  const shrink=()=>{let h=parseFloat(getComputedStyle(low).minHeight)+12;while(over()>0&&h>150){h-=8;low.style.setProperty('--mh',h+'px')}};
+  const fit=()=>{f.classList.remove('tight');low.style.removeProperty('--mh');shrink();if(over()>0){f.classList.add('tight');low.style.removeProperty('--mh');shrink()}};
+  const ro=new ResizeObserver(fit);ro.observe(b);$$('.chips',f).forEach(x=>ro.observe(x))}
 counts();
 
 /* ---------- 移動路線 ---------- */
@@ -826,26 +841,28 @@ async function shareImage(){
   line.forEach(l=>{q+=50;text(l,tx,q,38,'#fff')});q+=34;g.fillStyle='rgba(255,255,255,.45)';g.fillRect(tx,q,IN,2);q+=GAP;
   rows.forEach(r=>{const h=rowH(r);rr(tx,q+8,10,h-10,5);g.fillStyle='rgba(255,255,255,.65)';g.fill();let w=q;r.t.forEach(l=>{text(l,tx+40,w+46,45,'#FFF3B0',1);w+=56});r.d.forEach(l=>{text(l,tx+40,w+37,36,'#fff');w+=48});q+=h+GAP});
   text(NOTE1,X/2,y+cardH+54,27,'rgba(255,255,255,.92)',0,'center');text(NOTE2,X/2,y+cardH+92,27,'rgba(255,255,255,.92)',0,'center');
-  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),LITE?'image/jpeg':'image/png',.92));
 }
 /* 預覽視窗：長按可儲存，按「確定」才跳出手機清單。圖片先做好，按確定時才能立刻跳清單（手機規定要由點擊觸發） */
+/* Android 用 JPEG：PNG 轉成網址會超過 Chrome 的 2MB 上限，長按就沒有「下載圖片」 */
+const HOLD=LITE?'長按圖片':'長按圖片上方的空白處';
 const SHARE=(()=>{
   const box=$('#pv'),img=$('#pv img'),ok=$('#pvok'),msg=$('#pvmsg');let file=null,url='',job=0,back=null;
   const can=()=>{try{return !!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}},touch=()=>matchMedia('(pointer:coarse)').matches;
   const close=()=>{box.hidden=true;job++;document.body.classList.remove('pvon');back&&back.focus()};
   async function open(){
     back=document.activeElement;const id=++job;file=null;ok.hidden=true;img.removeAttribute('src');box.classList.add('wait');msg.textContent='圖片製作中…';box.hidden=false;document.body.classList.add('pvon');box.focus();
-    try{const b=await shareImage();if(id!==job)return;file=new File([b],'recap2026.png',{type:'image/png'});
+    try{const b=await shareImage();if(id!==job)return;file=new File([b],LITE?'recap2026.jpg':'recap2026.png',{type:b.type});
       const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});if(id!==job)return;
       img.src=d;await img.decode().catch(()=>{});box.classList.remove('wait');
-      if(can()){msg.textContent='長按圖片上方的空白處可以儲存，或按「確定」選擇分享方式';ok.textContent='確定';ok.hidden=false}
-      else if(touch())msg.textContent='請長按圖片上方的空白處儲存，再到 Instagram 或 Facebook 分享';
+      if(can()){msg.textContent=HOLD+'可以儲存，或按「確定」選擇分享方式';ok.textContent='確定';ok.hidden=false}
+      else if(touch())msg.textContent='請'+HOLD+'儲存，再到 Instagram 或 Facebook 分享';
       else{msg.textContent='這個瀏覽器不能直接分享，可以先下載圖片';ok.textContent='下載圖片';ok.hidden=false}
     }catch(e){if(id===job){box.classList.remove('wait');msg.textContent='圖片沒有做成功，請返回再試一次'}}
   }
   ok.onclick=async()=>{if(!file)return;
     if(!can()){url&&URL.revokeObjectURL(url);url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();return}
-    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')msg.textContent='清單沒有打開，請長按圖片上方的空白處儲存'}};
+    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')msg.textContent='清單沒有打開，請'+HOLD+'儲存'}};
   $('#pvno').onclick=close;box.onclick=e=>{if(e.target===box)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
   return {open};
 })();
