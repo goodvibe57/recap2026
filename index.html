@@ -589,8 +589,8 @@ const SOUND=(()=>{let ac=null,mix=null,on=true,lv=1,cb=null,cel=null,cg=null,ask
 
 /* ---------- 背景音樂 ----------
    Flowerbed Fields，作者 Zane Little Music，CC0：https://opengameart.org/content/flowerbed-fields-loop
-   v2 音檔加大音量並切掉手機喇叭放不出來的低音；音檔前後各多接 0.5 秒，循環點設在中間，重播時不會有空隙 */
-const BGM_SRC='audio/flowerbed-fields_v2.m4a',BGM_LEN=105.931043;
+   v3＝v2 壓小到 80k（1.7MB → 1.1MB），讓網速慢的手機早點有音樂。v2 音檔加大音量並切掉手機喇叭放不出來的低音；音檔前後各多接 0.5 秒，循環點設在中間，重播時不會有空隙 */
+const BGM_SRC='audio/flowerbed-fields_v3.m4a',BGM_LEN=105.931043;
 const AUDIO=(()=>{
  const st={music:true,sfx:true,vol:50};try{Object.assign(st,JSON.parse(localStorage.getItem('recap-audio')||'{}'))}catch(e){}
  let started=false,loading=false,buf=null,src=null,g=null,el=null;
