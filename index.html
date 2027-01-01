@@ -228,9 +228,12 @@ body:not([data-page=home]) #aud{display:none}
 .share{display:grid;gap:10px;margin-top:16px}
 .sbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:16px;font-size:17.5px;font-weight:700;color:#fff;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .sbtn:active{transform:scale(.97)}.sbtn svg{width:25px;height:25px;flex:none}
-.sbtn.ig{background:radial-gradient(130% 260% at 8% 125%,#FFDC80 0,#FCAF45 14%,#F56040 32%,#E1306C 52%,#C13584 68%,#833AB4 86%,#5B51D8 100%)}
-.sbtn.fb{background:#0866FF}
-#note{min-height:21px;text-align:center;font-size:14px}
+#share{width:100%;background:linear-gradient(180deg,#fff,#DDEBFF);color:#0A2F86;font-size:20px;min-height:60px}#share svg{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+/* 分享圖片預覽 */
+#pv{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 18px);background:rgba(4,16,52,.9)}#pv[hidden]{display:none}#pv:focus{outline:none}
+#pv .im{flex:0 1 auto;min-height:0;aspect-ratio:9/16;height:min(100%,calc((100vw - 40px)*16/9));max-width:100%;border-radius:18px;overflow:hidden;background:#1657C9;box-shadow:0 20px 50px -14px #000}
+#pv img{display:block;width:100%;height:100%;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;animation:pvin .35s ease-out}#pv.wait img{visibility:hidden}@keyframes pvin{from{opacity:0;transform:scale(.96)}}
+#pvmsg{flex:none;font-size:16px;line-height:1.45;text-align:center;min-height:23px;text-wrap:balance}#pv .bt{flex:none;display:flex;gap:12px;width:100%;max-width:360px}#pv .bt button{flex:1;min-height:54px;border-radius:16px;font-size:18px;font-weight:700}#pv .bt button[hidden]{display:none}#pvno{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}#pvok{background:#fff;color:#0A2F86}
 .tcard{position:relative;overflow:hidden;padding:20px 20px 22px;margin:0 0 12px}.tcard>*{position:relative}
 /* 稱號卡右側的浮水印地圖 */
 .tcard .wm{position:absolute;top:8px;bottom:8px;right:-6px;width:58%;opacity:.36;pointer-events:none}.wm .mapbox{position:absolute;inset:0;height:100%}.wm .pin path{fill:var(--deep);stroke-width:1.2}
@@ -242,7 +245,7 @@ body:not([data-page=home]) #aud{display:none}
 .stats{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;margin:0}.stats>div{padding:9px 6px 9px 11px;border-radius:18px;box-shadow:none}.stats dt{font-size:clamp(11.5px,3.3vw,13.5px);line-height:1.4;opacity:.95}.stats dd{margin:0;font-size:19px;line-height:1.3}.duo .stats dd small{font-size:13px}.stats dd.n.lg{font-size:21px;letter-spacing:-.02em;line-height:1.37}.stats dd.n.lg small{font-size:12px;letter-spacing:0;margin-left:-3px}.stats dd.n{font-size:25px;line-height:1.15;white-space:nowrap}.stats dd i{font-style:normal;white-space:nowrap}.stats dd small{font-size:14.5px}.stats .w{grid-column:1/-1}
 #final .act{display:flex;gap:10px;justify-content:center;margin:0 0 18px}#final .act .glass{padding:0 22px;font-size:17px;min-height:50px}
 #final .small{text-align:center;margin-top:22px}
-@media(min-width:900px){#final .wrap{max-width:680px}.share{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){#final .wrap{max-width:680px}#share{max-width:360px;justify-self:center}}
 @media(max-height:820px){#home .ttl{padding-bottom:68px}#ready{bottom:calc(100% + 16px);min-height:38px}}
 @media(max-height:760px){#from h2{margin-bottom:8px;font-size:23px}.chip{min-height:36px}.chips{gap:5px}.grp{margin-bottom:5px}.grp>span{padding-top:7px}}
 @media(max-height:620px){.lower .any{margin-top:3px}}
@@ -269,6 +272,7 @@ body:not([data-page=home]) #aud{display:none}
 </main>
 <div id="aud"><button class="glass round" id="abtn" aria-label="聲音設定" aria-expanded="false" aria-controls="apan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <div id="apan" hidden><button class="sw" role="switch" data-k="music">背景音樂<i></i></button><button class="sw" role="switch" data-k="sfx">音效<i></i></button><div class="vl"><span>音量</span><span class="num" id="avn"></span></div><div class="vr"><button data-v="-10" aria-label="小聲一點">−</button><input id="avol" type="range" min="0" max="100" step="5" aria-label="音量"><button data-v="10" aria-label="大聲一點">＋</button></div></div></div>
+<div id="pv" tabindex="-1" role="dialog" aria-modal="true" aria-label="分享圖片預覽" hidden><div class="im"><img alt="我的 2026 追團足跡分享圖片"></div><p id="pvmsg" role="status"></p><div class="bt"><button id="pvno">返回</button><button id="pvok" hidden>確定</button></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="edge t" aria-hidden="true"></div><div class="edge b" aria-hidden="true"></div>
 
@@ -734,8 +738,7 @@ function player(L){
 
 /* ---------- 結果頁 ---------- */
 let FJ=null;
-const LOGO={ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.7" cy="6.3" r="1.35" fill="#fff" stroke="none"/></svg>',
- fb:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'};
+const NOTE1='粉絲自製的非官方網站，不代表樂團立場',NOTE2='地點與里程資料 © OpenStreetMap 貢獻者';
 function final(){
   const {t,cat,subs,sel}=result,box=(k,v,c='',w='')=>`<div class="panel ${w}"><dt>${k}</dt><dd class="${c} num">${v}</dd></div>`;
   const again='<button class="glass" id="replay">重看回顧</button>';
@@ -743,13 +746,89 @@ function final(){
   <div class="duo" style="--i:1"><div class="who">${figure(cat.role,1)}</div>
   <div><dl class="stats">${box('參加演出',t.n+' <small>場</small>','n')}${t.m?box('走過縣市',t.nC+' <small>個</small>','n'):''}${box('有見面的月份',t.months.length+' <small>個月</small>','n')}${Math.round(t.km)>0?box('追團奔波足跡',Math.round(t.km).toLocaleString()+' <small>公里</small>',t.km>=9999.5?'n lg':'n'):''}</dl></div></div>
   <div style="--i:2"><div class="tcard panel"><div class="wm" aria-hidden="true">${t.m?'<div class="mapbox"></div>':mystery()}</div><div class="top"><div><p style="font-size:14.5px">我的小小孩稱號</p><p class="cat" style="animation:none">${cat.name}</p><p class="ln">${cat.line}</p></div></div><ul class="tl">${subs.map((x,i)=>`<li style="--i:${i}"><b>${x}</b><span>${descOf(x)}</span></li>`).join('')}</ul></div></div>
-  <div class="share" style="--i:3">${again}<button class="sbtn ig" data-share="Instagram">${LOGO.ig}分享到 Instagram</button><button class="sbtn fb" data-share="Facebook">${LOGO.fb}分享到 Facebook</button><p id="note" role="status"></p></div>
-  <p class="small" style="margin-top:8px">粉絲自製的非官方網站，不代表樂團立場<br>地點與里程資料 © OpenStreetMap 貢獻者</p></div>`;
+  <div class="share" style="--i:3">${again}<button class="sbtn" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M7 11H5v10h14V11h-2"/></svg>分享</button></div>
+  <p class="small" style="margin-top:8px">${NOTE1}<br>${NOTE2}</p></div>`;
   go('final');$('#final').scrollTop=0;
   if(t.m){FJ&&FJ.stop();FJ=Journey($('#final .mapbox'),null,t,null,true)}
   $('#replay').onclick=()=>story();
-  $$('[data-share]').forEach(b=>b.onclick=()=>{$('#note').textContent=`分享到 ${b.dataset.share} 的功能準備中`});
+  $('#share').onclick=()=>SHARE.open();
 }
+/* ---------- 分享圖片（1080×1920 限時動態） ----------
+   統計數字、路線直接讀最後一頁畫面上的內容，稱號讀 result，不另外計算 */
+const POSE3={"vocal": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMCAYAAADp0nC5AAADIElEQVR42u3bv2pUURAG8DyClUhqwSKNjQo2ARUsbKx8AF9FtBFLQfQB1AewClY2dgHtfAAbKxVsV84ls3w7O//O3Q0k93wDw27uPTea356de+Zkc3DAYDAYDAaDwWAwGAwGgzForP7+WFHhHHFX345XRJ6Lp9LElSRy/W3dzh9eubaVLjJxFUoLB0VwP77/tJUeMlX12/4M2MJB4BYZMEPPXB3GjOyZwYwdZjCBL0ANZuy4irh7596UxD2HF4HABB4P2OoAs66QwAVggbM6QK8rHBq6BxhhHz18UEqv/a68MxaDm+1F4FjEe/X62ZQa1TpeQdb/n0uNLD/Mny/vtlL/cBq34Z1+/7xGREw8hmMyZPk3cOfuUiPPBbZwNbCHXAXeeFw6cAW3XWM9ryJjaRDYYUpEBmxdL8gV4MWVhgy5Wh4iXEQmsDGLrRmssTJcRMYXJSsRi+ok9wF8/erh1vV4rAK8uPVvT5mIgAUSQfWxKvDiO7le4F9vX0zplQY5T+CkTLTHBiRIVg3W4dVg+T5DIfcAIzSO/XD/eCMtYEzOYgDGOzwCI7IHjGVFYIfcb85msQXtNSn6eg075NZldbmG0JU9YRzLfeFCLd5HchYbwC3//f65kdMm/a3bG8f013idnBu2DlvIFqwFrGEjYIQeGlnP0Gh26vOIaMET+QzZg0E8b/a2496LMHxNxlkclQjvXDTGWm8PvTa2oKPZadXp068n68w2+Yfs8KyMaqtXDiSjxmTINlo3GVHtjW5m+D2yDnD4m18EbK04vHcDkQ1gXVejlHpd2bsgsLF8a4BZuSBwJ27v/oO1POONrjh7qze8yo1t+MYjq7XW82wNzF22ZOUQtcpe+8zty2RPYtfkB7OLtXfuTObfgTi42c0s2t4kcLAPYd3MKs1GNHZo5EpZ6GmVo994cMPdwKuse3u6PCJD97bvr/mrfFizHt24uX7+8vmbKfVnIHAsntdjuExT+8GC9uTx0+kRE/GyMYQNZjLiyQyOgK0x1CwCz53B1OQM5gwmMIHnA1upgbNxFCUwgRff1Vl/mZl9UPui4f4H9GEzq/CMoYwAAAAASUVORK5CYII=", "guitarA": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMCAYAAADp0nC5AAADlUlEQVR42u3cvW7UQBAA4DwCFUInIQWJRCgSVIg2RRp0fRpoQKJCSkPJE0RpeIAUtHkJKujoggQKVQqUFgke4JAt9jQez8zO2mvHuzMrjeKzzz/73Xrs3XNuZ8eLFy9evHjxwpfN358bV5gQty2OPBEuAC4ZeXHHvoXFpUDkti6Xh5tlIita8PZ9xHu4+bPX4T/wcluygLu6c68T4b142dyV28LiWCKyhPtt/0knAiZeNiUy/FCLasFShQLg5uRNGxgTw0+FHI4F/i0iBw/F5QKnj1zRbPfq6rrzl0Iu6qoMgSnMvd2DzrSUm8fGzZcPvbiNnD8JcBO/rr+3IQHj3Awxzt4+HzzNhQNHgMZGVcCeIm4BeMqLnAa9+LGTGPIUt2lhn38+n/cibLf0MRMRmWpJOe+BNcBVjrgFTK7i0mkbm4enzQGnnLpUtxbDwHl4uQMrKo67tQcPHvVAwzy8HP6t7qKWA5gD5F5Ty8L0xemrTphBlloWBMaIUlDYZoGlSsMPASO+XB9H5+FU4sBMekiFpZDNteKUFqxJC7GU4cDKFjwE12SamKMFUx+YCWBtThwC3NzqOfBAYIiHX4fpFOBqkbWtCQLDzkjsdZjnwErgH+fvyF6fFM063BnhwBHgh3dXPVA8TwtcJfIY4AAJQal5Dqw8VaWBISli2zMHTHU0YAcBA+Ki+UrIdAuGFeVG2iDgxdFhJ7hvReAoHbVPUxe6UNkmzk7WvYDIHLC0rqnxiFiLopAgFBfSej4mTACPfcjENLB0VedQUoPblglcDhmjvD/abwPjff30sY1UYFO4EjIGxshaYNOtN5YqwjRE/n1z2UYADq9hUNswiyu14jDdoGHkVGDTuBgZn9oBDiJrgU08bJKKjFszxMPIMeCqnqCcKl1gQConS8AumggcQ3bgDMBNeuCQHTgTMIfswBmBqXThwJmBMbIDTwAMkR04obORIxwZ4a6fPs4a5pFh7y0FLfX9Jnt1MCWktsqh65gbbB962o9Z18zXRWOAcmyjatxne7u9SIXRIlP7qvqZCKrCEnDsX2xjKYPbX1XIMVwOWHMHEEsZ0j6r+kkDqaIUcGrlOeTYfotFxg/yaYHH3FJRKUMLXOTvpcHQ4o6tKJUyYsBFda9D5e6vdqOBK5izcvhDbvalOabFI6cAT3164jRlFtjiMY2uzIvj19GYG3hJxzTL2O6cFanup740v23mx+QlS/kHWFA5OKwAMosAAAAASUVORK5CYII=", "guitarB": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMCAYAAADp0nC5AAADVklEQVR42u3avYoUQRAH8HuEMxAOBZXDM1Ax0ECMNlDBUAwMBDEQDc5M8BUUBHPxAkN9DyNTg5MzusBADL0HGOmBGmrrqvpjembZ7foXFLvc7N7M/La2prtnt7YQCAQCgUAgEAgEAoFAIBAIBAKBaCC6k18dFGbE7X4sOiDPiUuZQMaHMGMF968LAeTpe3CPy4CBPHWFa+ERmVfXlJXmtoIl5rntnT7l80kr2ROuxLx84Uqf8vlYFPk+d7gS08oxyPwDdNlrLdinj56rz0uw6P//+3bgD9nCtWDHIAM4oy3UtAoJ7Ap5bmCOy9MNsgUsQSgBPAGyhSuRATwCOIXLkUuAb99a+MTlCGe2zxZlKTCly+r9efB6Ce/zn65/pKrTtoX3xLA0XACL1IApAbyGwE3g8lWx0qlsSaawmgSWq2KlMy3Kr3cXp9bES4CbbA90UkdHx0uPNcg8a6t3o4EH3C8vlnLsqlcMOBe3qfZQAzzcwhF3MqyUr8+pXLfAOaAl4BZu08AcQXvP3u71Pgni8cNn0aTX0fs4dpO4WjWmoGXllgJ/ePexTwKOwTY1seB4EplDaxcgDUhWLccNmVO1Tc7aZDW/339wahg2BpjjxqrXxXRYawU1wByXerD2TXC5HKlNJCRKDFjiWhc5t781S41PqT9rwFbftoCBq+DKiyDf/unJtSH5NsKV290hx9YF5IVQQnM8icy3f397v0+XyClgqkReyfv3dgdoC1n+zS1ybF2Wz+TkJCUghyTMk7+Hakpk11Usr/ZyqkyTBwkdIPcuXU0Cu+/F8kfVHFgOxXgbCMgWsIbsdkQRW+yxcEMSrlXNwB25TCmBCRnAGbg3b9xJpqxkXr0B+vfx4ZDowezCloNLwFq7oOcAVlpCLi4HtsbDVrocB5fASmCtXcRw6fUulixrcGVbSVWz3FfTyHIYxjMX1/qgrFGHtq8mkWO4MeDYsmNOH7f219x9uRiuBZyzYJ4aicT22dSd5diJasClJ28hp/a70T+d0hZwUsA1dyK0lpELvFG3lrRpby5u7YlqLSMFvFG3mOjkzu9cTOac98+0H7LkHNPaI5cAz/31lG3KLbDHY6o+mVcv3yRz1cDrdEwrWdtd5Yms4zFN1v+sxDEhJon/QyapDzySHY0AAAAASUVORK5CYII=", "bass": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMCAYAAADp0nC5AAADa0lEQVR42u3awWoUQRAG4DyCIFFZQaIYCEbEgCcFFb2p4Ht48JCLoIKPIIi3+AAefQfBFxAURMSDiHoI0Vy8rdRgLTW1VT3VPdmdnZm/oMimZ3Z39pvanu6eXVtDIBAIBAKBQCAQCAQCgUAgEAgEAtHvmB5+mkJhgbhVAHlBuAIYyIuoXB1ARgUPqg+enQSRqXZEcBTBaJNjp+Yy1Q7oIDijXdo4O5epdkAHcTXew3u3qmxq09CDv4BF2z1cDzYKPUhk+RWXH9Br94AttJz2QQIz0p+3e1XKPtFqL8WNIANYfXiv/011Dd6+o0Nuws2pYnqNyEkYfB/cFtjD5Rxd/5tCbsJtGklYwKlKHjSwhxtBTlWx93olwL2eamvgj3u7rauY4vyJSQg5+vrWVLvzSUPkbLepYP18rlzC1cDyf3rM+0a+Id++/pp+fnmzlp0g68lB9GyX9sHecy1grz16AjUwoS8VmQ9kev9JlXOPg1DbWzuzjH6Apm+Blz++H/Sjgmu477/MYGVGK0UCR5E9YB1tviGdVrCu3mUDe8ivb9+oZS5uCnjpfXAKOffDlADndBW5x0P5+M7FWXY2irCQS4BKugiZ1rDKupsRWQ6VsJ3iWsi5B1MCHAGNgHu4Pz+8WR3cOeTMg2kCtmZUVr9NuX58UruwUVCbta+uaqtLWLnpdMnBNF3ovAqkfe5evVxlLnCqsmXVDmKtIgVM+ftg30zaxsCU1MbAMqhNP0+/T8nFsPfIHqyEor8SOQdYtgE4AayRAVwIrPtKvd1DlsCyj6X3eP7iVZWlY/BeIjeNY2UbA3HW9hfAvE0OwbyRyOCRU6mnrxLZ2sbA3hDMQx787aTU2sDfd0+rlMDWugFvp9QTB1ntowf2cCWgB/vg+pm5ypUV33axadC4XjJsClcCt11sGhRwEy6lBcuTktR0fCXuvXWFa+XmxoVaMi79lbh0kZNDOK9KR/dD7VxgxrVGEda6xaiqtQRYdgmp/tjLKzvXqgSyg8wXMquiJTBDegng/8B0w5Hv9FpVq4HpeZvntqsEcABZAkeGagBeALDuZwFcsBAUqVgAH/FqG2MB+AiAU1gABjCAAQxgAAMYwDbuyfXToWTgnP0xmwMwgHsP/Gj3WSgZOGd/9MMZvwmO/ih79Hc1LORIlu7fZfwDDFir02RU4T4AAAAASUVORK5CYII=", "drums": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMCAYAAADp0nC5AAADLklEQVR42u2csW4TQRCG8whUCLmBIiUS1Glc8AakTYVogDJdXgUpFUh5AoTbpIqUAlEgBQpTIESFlESiNdoTG40nM7OzcwF8u/8v/YrtW693vxvNza7P2dqCIAiCIAiCIAiCIAiCIAiCIAiCIAiCIAiC/otWV59XlkFoJNjZnXumAToINwO8P3tgmoIGuQq4GeCzvVfiY/4ckEfCTb48eT0YkG8BsAbXgtwl4JoJa4A5XA55LODJnpThCv9x7p40TxEWXCmSI4Brx7h59eufwZcmoOVfD+BoHq4d4+ZFLrcxASk9JIA7Dx8P5mDp65E0ERljMxFMASdt353dAExfj+bhyUZwbX6z0kOCKAGmr49OE1PMwdoVWooUq3rwAvZEsRalzZR2dAlMJ1tbniUfPZmb5RqFzPc1mqyV8wRXy8PBHLS2gqNAqUs1MY3k688in90cZA6YT5bXv94yLVlb/XGwTQMuQZZ2z9JzD1zpBHUHV8zDwuQzHArJsx/M36OdxC72KigUK5qj1qK2y40gC8rLF/urb8sPw1/J9Fj3UeuBzCFZkDW4+DpJgEvBSZCTE1Dq3JbDvdFXr4AluBI0E16hTbeQNbgZyO7TveIFUDum9dksZOlehhLc5FI0c7D5fSXITdxXwWHyC4+VGihgT4WQ21DAVqrQ6uhJ7QOvTeDrwZprJk8juJQavCdRGs9kyrk8sR+LuWhp6UujV10KG+lBe08GLB2zxrfRkCOAXXsNLCXQqIv0N1nAUopIXrw7HgXEunBF+qPjmVSK0C5yeUIUfg0Qbalc2w8/4ZOvKCTA1l2TNXAtyKVdNzqeJhYUWsRI9TE1L+G8x0uf0TTgyPbj2+ePREe3M5sFnPzr5xeXLbAS6Jp+AZgAvvh+ZhqAGeD3+zsup7YluNm1/QIwAAMwAPcK+PzT0mUO+Pz0zZo54Jp+UQcL0WsBzpC7r4Ot1VWuabU0UAJMy7ZcunW5ktPa/C3AtePpFrDXAGy0GwvZggvAbO8hCheAC20jkD1wuwccheyFC8AGZO+WpfcENgOYTirym+WaDffan+s2dStV9Afapf96Ev3C8l/C/Q1ckRC4NOE5igAAAABJRU5ErkJggg=="};
+async function shareImage(){
+  const {cat,subs}=result,X=1080,Y=1920,c=document.createElement('canvas');c.width=X;c.height=Y;const g=c.getContext('2d');
+  const F=(px,b)=>`${b?700:400} ${px}px Huninn,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
+  const stats=$$('#final .stats>div').map(d=>({k:$('dt',d).textContent,v:$('dd',d).firstChild.textContent.trim(),u:$('small',d).textContent}));
+  const words=['2026 追團足跡我的小小孩稱號?',cat.name,cat.line,...subs,...subs.map(descOf),...stats.map(s=>s.k+s.v+s.u),NOTE1,NOTE2].join('');
+  try{await Promise.race([Promise.all([document.fonts.load(F(40),words),document.fonts.load(F(40,1),words)]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const im=new Image();im.src=POSE3[cat.role];await im.decode();
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  const text=(s,x,y,px,col,b,al='left')=>{g.font=F(px,b);g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y)};
+  /* 依寬度斷行，標點不放在行首 */
+  const wrap=(s,px,w,b)=>{g.font=F(px,b);const L=[''];for(const ch of s){const t=L[L.length-1];if(t&&g.measureText(t+ch).width>w&&!'，。、！？」》'.includes(ch))L.push(ch.trim());else L[L.length-1]=t+ch}return L};
+  g.textBaseline='alphabetic';
+  /* 背景：和最後一頁同樣的藍色舞台與光束 */
+  g.fillStyle='#0A2F86';g.fillRect(0,0,X,Y);
+  g.save();g.translate(X/2,Y*1.05);g.scale(1.3,1.36);const bg=g.createRadialGradient(0,0,0,0,0,X);[[0,'#4DB0EA'],[.46,'#1657C9'],[1,'#0A2F86']].forEach(a=>bg.addColorStop(...a));g.fillStyle=bg;g.fillRect(-X,-Y*1.1,X*2,Y*1.2);g.restore();
+  for(const [x,a,o] of [[.08,-15,.42],[.36,-5,.28],[.66,6,.28],[.94,15,.42]]){g.save();g.translate(X*x,-230);g.rotate(-a*Math.PI/180);const b=g.createLinearGradient(0,0,0,2100);b.addColorStop(0,`rgba(111,230,255,${o*.8})`);b.addColorStop(.55,`rgba(111,230,255,${o*.22})`);b.addColorStop(.88,'rgba(111,230,255,0)');g.fillStyle=b;g.beginPath();g.moveTo(-26,0);g.lineTo(26,0);g.lineTo(440,2100);g.lineTo(-440,2100);g.fill();g.restore()}
+  /* 先算稱號卡高度，整體放在限時動態上下介面以外的範圍 */
+  const M=64,CW=X-M*2,P=52,IN=CW-P*2,name=cat.name,rows=subs.map(s=>({t:wrap(s,45,IN-44,1),d:wrap(descOf(s),36,IN-44)}));
+  const line=wrap(cat.line,38,IN),rowH=r=>r.t.length*56+r.d.length*48,GAP=34,DUO=580,
+    cardH=P+34+96+line.length*50+34+GAP+rows.reduce((a,r)=>a+rowH(r),0)+GAP*(rows.length-1)+P,total=120+DUO+40+cardH;
+  let y=Math.max(190,Math.round((1716+190-total)/2));
+  text('2026 追團足跡',X/2,y+72,86,'#fff',0,'center');y+=120;
+  /* 統計卡片 */
+  const sw=296,sx=X-M-sw,sg=16,sh=(DUO-sg*3)/4,sy=y+DUO-(sh+sg)*stats.length+sg;
+  stats.forEach((s,i)=>{const t=sy+i*(sh+sg);rr(sx,t,sw,sh,34);const f=g.createLinearGradient(sx,t,sx+sw,t+sh);f.addColorStop(0,'rgba(255,255,255,.26)');f.addColorStop(1,'rgba(255,255,255,.12)');g.fillStyle=f;g.fill();
+    text(s.k,sx+28,t+49,32,'#fff');let px=64;g.font=F(px);while(g.measureText(s.v).width>sw-56-g.measureText('').width-(s.u.length*32+12)&&px>40)g.font=F(--px);text(s.v,sx+28,t+113,px,'#fff');const w=g.measureText(s.v).width;text(s.u,sx+28+w+12,t+113,31,'#fff')});
+  /* 人物：量出實際範圍，放在統計卡片左邊、腳對齊卡片底部 */
+  const iw=im.width,ih=im.height,t=document.createElement('canvas');t.width=iw;t.height=ih;const tg=t.getContext('2d',{willReadFrequently:true});tg.drawImage(im,0,0);const px=tg.getImageData(0,0,iw,ih).data;let x0=iw,x1=0,y0=ih,y1=0;
+  for(let j=0;j<ih;j++)for(let i=0;i<iw;i++)if(px[(j*iw+i)*4+3]){x0=Math.min(x0,i);x1=Math.max(x1,i);y0=Math.min(y0,j);y1=Math.max(y1,j)}
+  const bw=x1-x0+1,bh=y1-y0+1,aw=sx-8-28,z=Math.min(11,Math.floor(aw/bw),Math.floor((DUO+20)/bh)),fx0=Math.round(28+(aw-bw*z)/2),fy=y+DUO+8-bh*z;
+  g.save();g.translate(28+aw/2,y+DUO+4);g.scale(1,.15);const gl=g.createRadialGradient(0,0,0,0,0,320);gl.addColorStop(0,'rgba(255,255,255,.8)');gl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gl;g.fillRect(-320,-320,640,640);g.restore();
+  g.imageSmoothingEnabled=false;g.drawImage(im,x0,y0,bw,bh,fx0,fy,bw*z,bh*z);g.imageSmoothingEnabled=true;y+=DUO+40;
+  /* 稱號卡 */
+  rr(M,y,CW,cardH,64);g.save();g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=50;g.shadowOffsetY=24;const cf=g.createLinearGradient(M,y,M+CW,y+cardH);cf.addColorStop(0,'#5580C4');cf.addColorStop(.5,'#4072CE');cf.addColorStop(1,'#3A76D6');g.fillStyle=cf;g.fill();g.restore();g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.5)';g.stroke();
+  /* 浮水印地圖：直接取用畫面上那張地圖的縣市、路線與圖釘 */
+  const svg=$('#final .wm svg');g.save();rr(M,y,CW,cardH,64);g.clip();
+  const far=svg.viewBox.baseVal,wide=far.width,mh=cardH-36,[mx0,mx1]=$('.home0,.pin',svg)&&$$('.pin,.home0',svg).some(e=>{const a=(e.getAttribute('transform')||'').match(/-?[\d.]+/g);return a?+a[0]<100:+e.getAttribute('cx')<100})?[-12,506]:[122,506],k=Math.min(mh/714,CW*.62/(mx1-mx0)),ox=M+CW-24-(mx1-mx0)*k,oy=y+(cardH-714*k)/2;
+  g.globalAlpha=.42;g.translate(ox-mx0*k,oy+12*k);g.scale(k,k);
+  $$('.cty',svg).forEach(p=>{const d=new Path2D(p.getAttribute('d')),m=p.closest('.mystery');g.fillStyle=p.classList.contains('vis')?'rgba(255,255,255,.5)':m?'rgba(255,255,255,.16)':'rgba(255,255,255,.24)';g.fill(d);g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.65)';g.stroke(d)});
+  g.lineCap='round';g.strokeStyle='#6FE6FF';g.lineWidth=3.2;$$('.leg',svg).forEach(p=>g.stroke(new Path2D(p.getAttribute('d'))));
+  const h0=$('.home0',svg);if(h0){g.beginPath();g.arc(+h0.getAttribute('cx'),+h0.getAttribute('cy'),8,0,7);g.fillStyle='#6FE6FF';g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke()}
+  const pin=new Path2D('M0 0C-3 -7 -9.5 -11 -9.5 -18.5A9.5 9.5 0 1 1 9.5 -18.5C9.5 -11 3 -7 0 0Z');$$('.pin',svg).forEach(p=>{const a=(p.getAttribute('transform')||'').match(/-?[\d.]+/g);if(!a)return;g.save();g.translate(+a[0],+a[1]);g.scale(1.15,1.15);g.fillStyle='#0A2F86';g.fill(pin);g.strokeStyle='#fff';g.lineWidth=1.3;g.stroke(pin);g.beginPath();g.arc(0,-18.5,3.6,0,7);g.fillStyle='#fff';g.fill();g.restore()});
+  if($('.q',svg))text('?',325,452,330,'#fff',0,'center');
+  g.restore();
+  /* 稱號文字 */
+  let q=y+P+30;const tx=M+P;text('我的小小孩稱號',tx,q,35,'#fff');q+=86;let np=78;g.font=F(np,1);while(g.measureText(name).width>IN)g.font=F(--np,1);text(name,tx,q,np,'#D2F6FF',1);q+=14;
+  line.forEach(l=>{q+=50;text(l,tx,q,38,'#fff')});q+=34;g.fillStyle='rgba(255,255,255,.45)';g.fillRect(tx,q,IN,2);q+=GAP;
+  rows.forEach(r=>{const h=rowH(r);rr(tx,q+8,10,h-10,5);g.fillStyle='rgba(255,255,255,.65)';g.fill();let w=q;r.t.forEach(l=>{text(l,tx+40,w+46,45,'#FFF3B0',1);w+=56});r.d.forEach(l=>{text(l,tx+40,w+37,36,'#fff');w+=48});q+=h+GAP});
+  text(NOTE1,X/2,y+cardH+54,27,'rgba(255,255,255,.92)',0,'center');text(NOTE2,X/2,y+cardH+92,27,'rgba(255,255,255,.92)',0,'center');
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+}
+/* 預覽視窗：長按可儲存，按「確定」才跳出手機清單。圖片先做好，按確定時才能立刻跳清單（手機規定要由點擊觸發） */
+const SHARE=(()=>{
+  const box=$('#pv'),img=$('#pv img'),ok=$('#pvok'),msg=$('#pvmsg');let file=null,url='',job=0,back=null;
+  const can=()=>{try{return !!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}},touch=()=>matchMedia('(pointer:coarse)').matches;
+  const close=()=>{box.hidden=true;job++;document.body.classList.remove('pvon');back&&back.focus()};
+  async function open(){
+    back=document.activeElement;const id=++job;file=null;ok.hidden=true;img.removeAttribute('src');box.classList.add('wait');msg.textContent='圖片製作中…';box.hidden=false;document.body.classList.add('pvon');box.focus();
+    try{const b=await shareImage();if(id!==job)return;file=new File([b],'recap2026.png',{type:'image/png'});
+      const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});if(id!==job)return;
+      img.src=d;await img.decode().catch(()=>{});box.classList.remove('wait');
+      if(can()){msg.textContent='長按圖片可以儲存，或按「確定」選擇分享方式';ok.textContent='確定';ok.hidden=false}
+      else if(touch())msg.textContent='請長按圖片儲存，再到 Instagram 或 Facebook 分享';
+      else{msg.textContent='這個瀏覽器不能直接分享，可以先下載圖片';ok.textContent='下載圖片';ok.hidden=false}
+    }catch(e){if(id===job){box.classList.remove('wait');msg.textContent='圖片沒有做成功，請返回再試一次'}}
+  }
+  ok.onclick=async()=>{if(!file)return;
+    if(!can()){url&&URL.revokeObjectURL(url);url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();return}
+    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')msg.textContent='清單沒有打開，請長按圖片儲存'}};
+  $('#pvno').onclick=close;box.onclick=e=>{if(e.target===box)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+  return {open};
+})();
+
 /* 遊戲式提示：彈出後往上飄並淡出，不用按確認；連按會重新出現 */
 function hint(x){$('#hint')?.remove();const e=document.createElement('div');e.id='hint';e.setAttribute('role','alert');e.innerHTML=`<b>${x}</b>`;e.onanimationend=v=>v.target===e&&e.remove();document.body.append(e)}
 $('#send').onclick=()=>{
