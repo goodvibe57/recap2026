@@ -35,7 +35,8 @@ h1,h2{font-weight:400;line-height:1.28;text-wrap:balance}
 #photo.on{opacity:1}#photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 62%,transparent),color-mix(in srgb,var(--base) 42%,transparent) 45%,color-mix(in srgb,var(--deep) 82%,transparent))}
 #crowd{position:absolute;left:0;right:0;bottom:-2px;height:29vh;transition:transform .9s cubic-bezier(.3,.9,.3,1);color:color-mix(in srgb,var(--deep) 88%,#000)}
 #crowd svg{width:100%;height:100%;display:block}
-body:not([data-page=home]) #crowd{transform:translateY(62%)}body[data-page=from] #crowd,body[data-page=final] #crowd{transform:translateY(100%)}
+/* 觀眾只在首頁：離開首頁時往下退場，之後整個關掉不再運算 */
+body:not([data-page=home]) #crowd{transform:translateY(100%)}#crowd[hidden]{display:none}
 .fan{animation:hop 1.24s infinite}.fan:nth-child(3n){animation-delay:-.4s}.fan:nth-child(3n+1){animation-delay:-.82s}
 @keyframes hop{0%,49.9%{transform:none}50%,100%{transform:translateY(-5px)}}
 .pO{fill:color-mix(in srgb,var(--deep) 22%,#000)}.pH{fill:color-mix(in srgb,var(--deep) 52%,#000)}.pG{fill:color-mix(in srgb,var(--deep) 88%,#fff)}.pK{fill:color-mix(in srgb,var(--deep) 42%,#F2C39B)}.pC{fill:color-mix(in srgb,var(--deep) 42%,var(--beam))}
@@ -143,7 +144,7 @@ body:not([data-page=home]) #aud{display:none}
 /* 出發地 */
 #from{justify-content:flex-start;overflow-y:auto;padding-bottom:0}#from>*{flex-shrink:0}.send{position:sticky;bottom:0;z-index:5;width:100%;max-width:480px;margin-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}.send .grow{min-height:62px;font-size:20px}.send .grow[aria-disabled=true]{opacity:.72}
 #from h2{font-size:28px;text-align:center;margin-bottom:18px}
-.lower{position:relative;display:flex}.lower>div{flex:1;min-width:0;display:flex;flex-direction:column}.lower .any{margin-top:auto;position:relative;z-index:1;align-self:flex-start}.pickc{position:relative}.pickc .grp{position:relative;z-index:1;pointer-events:none}.pickc .chip{pointer-events:auto}.lower{--mh:clamp(225px,calc(100dvh - 415px),350px);min-height:calc(var(--mh) - 12px)}#mini{position:absolute;right:-14px;top:-12px;height:var(--mh);width:auto;aspect-ratio:520/690;z-index:0;pointer-events:none}#mini .cty{fill:rgba(255,255,255,.34);stroke:rgba(255,255,255,.9);stroke-width:1.4}#mini .cty.sel{fill:#fff}
+.lower{position:relative;display:flex}.lower>div{flex:1;min-width:0;display:flex;flex-direction:column}.lower .any{margin-left:46px;position:relative;z-index:1;align-self:flex-start}.pickc{position:relative}.pickc .grp{position:relative;z-index:1;pointer-events:none}.pickc .chip{pointer-events:auto}.lower{--mh:clamp(225px,calc(100dvh - 415px),350px);min-height:calc(var(--mh) - 12px)}#mini{position:absolute;right:-14px;top:-12px;height:var(--mh);width:auto;aspect-ratio:520/690;z-index:0;pointer-events:none}#mini .cty{fill:rgba(255,255,255,.34);stroke:rgba(255,255,255,.9);stroke-width:1.4}#mini .cty.sel{fill:#fff}
 .cty{fill:rgba(255,255,255,.24);stroke:rgba(255,255,255,.65);stroke-width:1;transition:fill .35s}.cty.sel{fill:#fff}.cty.vis{fill:rgba(255,255,255,.5)}
 .grp{display:grid;grid-template-columns:38px 1fr;gap:8px;margin-bottom:7px;align-items:start}.grp>span{font-size:14px;padding-top:9px;opacity:.95}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -599,15 +600,25 @@ const AUDIO=(()=>{
   if(el){el.volume=level();level()?el.play().catch(()=>{}):el.pause()}
  }
  function run(){const ac=SOUND.ctx();if(!buf||src)return;g=ac.createGain();g.gain.value=0;g.connect(ac.destination);src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.25;src.loopEnd=.25+BGM_LEN;src.connect(g);src.start(0,.5);sync(true)}
- async function load(){if(loading||!started||!level())return;loading=true;
+ let tries=0;
+ async function load(){if(loading||buf||el||!started||!level())return;loading=true;
   try{const r=await fetch(BGM_SRC);if(!r.ok)throw 0;const d=await r.arrayBuffer();buf=await new Promise((a,b)=>SOUND.ctx().decodeAudioData(d,a,b));run()}
-  catch(e){ /* 直接從電腦打開檔案時不能用 fetch，改用一般播放 */ el=new Audio(BGM_SRC);el.loop=true;sync()}}
+  catch(e){ /* 網路不穩沒下載成功：隔一下再試。直接從電腦打開檔案時不能用 fetch，改用一般播放 */
+   if(location.protocol==='file:'){el=new Audio(BGM_SRC);el.loop=true;sync()}else if(++tries<8)setTimeout(load,1500*tries)}
+  loading=false}
  function apply(){if(SOUND.ctx())SOUND.set(st.sfx,Math.min(1.3,st.vol/50));sync();load();try{localStorage.setItem('recap-audio',JSON.stringify(st))}catch(e){}}
- document.addEventListener('visibilitychange',()=>{const ac=started&&SOUND.ctx();if(!ac)return;if(document.hidden){ac.suspend();el&&el.pause()}else{ac.resume().catch(()=>{});sync()}});
- /* 一進網頁就播。瀏覽器擋下時，第一次碰到畫面任何地方就開始 */
- const EV=['touchend','pointerup','mousedown','keydown','click'];
- const wake=()=>{const ac=SOUND.ctx();if(!ac)return;const ok=()=>{if(ac.state==='running'&&(!el||!el.paused||!level()))EV.forEach(k=>removeEventListener(k,wake,true))};if(el)sync();if(ac.state==='running')ok();else ac.resume().then(ok).catch(()=>{});setTimeout(ok,300)};
- return {st,apply,start(){if(started)return;started=true;EV.forEach(k=>addEventListener(k,wake,true));apply();SOUND.loadCheer()}};
+ /* 一進網頁就播。瀏覽器擋下時，第一次碰到畫面任何地方就開始。
+    iPhone 播到一半可能被系統中斷，或顯示播放中但其實停住，所以每次碰畫面、以及每 3 秒都檢查一次並接回來 */
+ const EV=['touchend','pointerup','mousedown','keydown','click'],live=()=>started&&!document.hidden;
+ let ever=false,chk=0;
+ const resume=()=>{const ac=SOUND.ctx();if(ac&&live()&&ac.state!=='running')ac.resume().catch(()=>{})};
+ const check=()=>{const ac=SOUND.ctx();if(chk||!ac||ac.state!=='running')return;const t=ac.currentTime;
+  chk=setTimeout(()=>{chk=0;if(live()&&ac.state==='running'&&ac.currentTime===t)ac.suspend().then(resume,resume)},500)};
+ const wake=()=>{resume();if(el&&el.paused&&level())sync();check()};
+ setInterval(()=>{if(live()&&ever){resume();check()}},3000);
+ document.addEventListener('visibilitychange',()=>{const ac=started&&SOUND.ctx();if(!ac)return;if(document.hidden){el&&el.pause();ac.suspend().then(resume,()=>{})}else{resume();sync()}});
+ addEventListener('pageshow',resume);
+ return {st,apply,start(){if(started)return;started=true;const ac=SOUND.ctx();if(ac){ever=ac.state==='running';ac.addEventListener('statechange',()=>{if(ac.state==='running')ever=true})}EV.forEach(k=>addEventListener(k,wake,true));apply();SOUND.loadCheer()}};
 })();
 
 addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SOUND.click(b.classList.contains('fig')?'clap':b.id==='start'?'start':b.id==='send'?(origin===null?'warn':'send'):b.classList.contains('show')?(b.getAttribute('aria-pressed')==='true'?'off':'on'):b.classList.contains('chip')?'pick':'tap')},true);
@@ -616,7 +627,7 @@ addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disable
 const ORDER=['home','h1','h2','from','story','final'],CUE={home:'',h1:'blue',h2:'green',from:'rose',final:'blue'};
 /* 手機瀏覽器的頂端與底部跟著換色：同時更新 theme-color 與網頁底色（各版本 Safari 看的地方不同） */
 /* EDGE＝頂端、FOOT＝底部，都是照各頁畫面邊緣實際量到的顏色 */
-const FOOT={home:'#7D1A10','':'#BB5D20',blue:'#2C7AC0',green:'#668D57',rose:'#C0606A',fromrose:'#D36670',finalblue:'#509BDF'};
+const FOOT={home:'#7D1A10','':'#D98030',blue:'#509BDF',green:'#86A660',rose:'#D36670',fromrose:'#D36670',finalblue:'#509BDF'};
 const EDGE={'':'#9C3B18',blue:'#184696',green:'#245C46',rose:'#91304A'};
 /* Android 的光束圖片：換顏色時重畫一次 */
 const beams=LITE?$$('.beam').map(b=>{const c=document.createElement('canvas');c.width=120;c.height=320;b.append(c);return c.getContext('2d')}):[];
@@ -625,7 +636,8 @@ function paintBeams(){if(!beams.length)return;const [r,g,b]=getComputedStyle(doc
 paintBeams();
 function cue(c){document.body.dataset.cue=c||'';paintBeams();const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;$('.edge.t').style.backgroundColor=e;$('.edge.b').style.backgroundColor=FOOT[document.body.dataset.page+(c||'')]||FOOT[c||'']||e;
   const m=document.createElement('meta');m.name='theme-color';m.content=e;$('meta[name=theme-color]').replaceWith(m)}
-function go(id){fx.clear();const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;$('#apan').hidden=true;$('#abtn').setAttribute('aria-expanded',false);if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
+let crowdT=0;function crowdFor(id){const c=$('#crowd');clearTimeout(crowdT);if(id==='home'){c.hidden=false;c.offsetHeight}else crowdT=setTimeout(()=>c.hidden=true,950)}
+function go(id){fx.clear();const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');crowdFor(id);document.body.dataset.page=id;$('#apan').hidden=true;$('#abtn').setAttribute('aria-expanded',false);if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
 addEventListener('pointerdown',e=>{const b=e.target.closest('.glass');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}});
 
 /* ---------- 勾選頁 ---------- */
@@ -774,7 +786,7 @@ function player(L){
 
 /* ---------- 結果頁 ---------- */
 let FJ=null;
-const NOTE1='粉絲自製的非官方網站，不代表樂團立場',NOTE2='地點與里程資料 © OpenStreetMap 貢獻者';
+const NOTE1='粉絲自製的非官方網站，不代表樂團立場',NOTE2='地點與里程資料 © OpenStreetMap 貢獻者',CREDIT='網頁製作：cc.mec515、good_eeda'; /* CREDIT 只放在分享圖片 */
 function final(){
   const {t,cat,subs,sel}=result,box=(k,v,c='',w='')=>`<div class="panel ${w}"><dt>${k}</dt><dd class="${c} num">${v}</dd></div>`;
   const again='<button class="glass" id="replay">重看回顧</button>';
@@ -796,7 +808,7 @@ async function shareImage(){
   const {cat,subs}=result,X=1080,Y=1920,c=document.createElement('canvas');c.width=X;c.height=Y;const g=c.getContext('2d');
   const F=(px,b)=>`${b?700:400} ${px}px Huninn,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
   const stats=$$('#final .stats>div').map(d=>({k:$('dt',d).textContent,v:$('dd',d).firstChild.textContent.trim(),u:$('small',d).textContent}));
-  const words=['2026 追團足跡我的小小孩稱號?',cat.name,cat.line,...subs,...subs.map(descOf),...stats.map(s=>s.k+s.v+s.u),NOTE1,NOTE2].join('');
+  const words=['2026 追團足跡我的小小孩稱號?',cat.name,cat.line,...subs,...subs.map(descOf),...stats.map(s=>s.k+s.v+s.u),NOTE1,NOTE2,CREDIT].join('');
   try{await Promise.race([Promise.all([document.fonts.load(F(40),words),document.fonts.load(F(40,1),words)]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   const im=new Image();im.src=POSE3[cat.role];await im.decode();
   const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
@@ -812,7 +824,7 @@ async function shareImage(){
   const M=64,CW=X-M*2,P=52,IN=CW-P*2,name=cat.name,rows=subs.map(s=>({t:wrap(s,45,IN-44,1),d:wrap(descOf(s),36,IN-44)}));
   const line=wrap(cat.line,38,IN),rowH=r=>r.t.length*56+r.d.length*48,GAP=34,DUO=580,
     cardH=P+34+96+line.length*50+34+GAP+rows.reduce((a,r)=>a+rowH(r),0)+GAP*(rows.length-1)+P,total=120+DUO+40+cardH;
-  let y=Math.max(190,Math.round((1716+190-total)/2));
+  let y=Math.max(190,Math.round((1678+190-total)/2));
   text('2026 追團足跡',X/2,y+72,86,'#fff',0,'center');y+=120;
   /* 統計卡片 */
   const sw=296,sx=X-M-sw,sg=16,sh=(DUO-sg*3)/4,sy=y+DUO-(sh+sg)*stats.length+sg;
@@ -840,11 +852,11 @@ async function shareImage(){
   let q=y+P+30;const tx=M+P;text('我的小小孩稱號',tx,q,35,'#fff');q+=86;let np=78;g.font=F(np,1);while(g.measureText(name).width>IN)g.font=F(--np,1);text(name,tx,q,np,'#D2F6FF',1);q+=14;
   line.forEach(l=>{q+=50;text(l,tx,q,38,'#fff')});q+=34;g.fillStyle='rgba(255,255,255,.45)';g.fillRect(tx,q,IN,2);q+=GAP;
   rows.forEach(r=>{const h=rowH(r);rr(tx,q+8,10,h-10,5);g.fillStyle='rgba(255,255,255,.65)';g.fill();let w=q;r.t.forEach(l=>{text(l,tx+40,w+46,45,'#FFF3B0',1);w+=56});r.d.forEach(l=>{text(l,tx+40,w+37,36,'#fff');w+=48});q+=h+GAP});
-  text(NOTE1,X/2,y+cardH+54,27,'rgba(255,255,255,.92)',0,'center');text(NOTE2,X/2,y+cardH+92,27,'rgba(255,255,255,.92)',0,'center');
-  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),LITE?'image/jpeg':'image/png',.92));
+  text(NOTE1,X/2,y+cardH+54,27,'rgba(255,255,255,.92)',0,'center');text(NOTE2,X/2,y+cardH+92,27,'rgba(255,255,255,.92)',0,'center');text(CREDIT,X/2,y+cardH+130,27,'rgba(255,255,255,.92)',0,'center');
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92));
 }
 /* 預覽視窗：長按可儲存，按「確定」才跳出手機清單。圖片先做好，按確定時才能立刻跳清單（手機規定要由點擊觸發） */
-/* Android 用 JPEG：PNG 轉成網址會超過 Chrome 的 2MB 上限，長按就沒有「下載圖片」 */
+/* 用 JPEG：檔案較小；PNG 轉成網址會超過 Chrome 的 2MB 上限，長按就沒有「下載圖片」 */
 const HOLD=LITE?'長按圖片':'長按圖片上方的空白處';
 const SHARE=(()=>{
   const box=$('#pv'),img=$('#pv img'),ok=$('#pvok'),msg=$('#pvmsg');let file=null,url='',job=0,back=null;
@@ -852,7 +864,7 @@ const SHARE=(()=>{
   const close=()=>{box.hidden=true;job++;document.body.classList.remove('pvon');back&&back.focus()};
   async function open(){
     back=document.activeElement;const id=++job;file=null;ok.hidden=true;img.removeAttribute('src');box.classList.add('wait');msg.textContent='圖片製作中…';box.hidden=false;document.body.classList.add('pvon');box.focus();
-    try{const b=await shareImage();if(id!==job)return;file=new File([b],LITE?'recap2026.jpg':'recap2026.png',{type:b.type});
+    try{const b=await shareImage();if(id!==job)return;file=new File([b],'recap2026.jpg',{type:b.type});
       const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});if(id!==job)return;
       img.src=d;await img.decode().catch(()=>{});box.classList.remove('wait');
       if(can()){msg.textContent=HOLD+'可以儲存，或按「確定」選擇分享方式';ok.textContent='確定';ok.hidden=false}
