@@ -232,7 +232,7 @@ body:not([data-page=home]) #aud{display:none}
 /* 分享圖片預覽 */
 #pv{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 18px);background:rgba(4,16,52,.9)}#pv[hidden]{display:none}#pv:focus{outline:none}
 #pv .im{flex:0 1 auto;min-height:0;aspect-ratio:9/16;height:min(100%,calc((100vw - 40px)*16/9));max-width:100%;border-radius:18px;overflow:hidden;background:#1657C9;box-shadow:0 20px 50px -14px #000}
-#pv img{display:block;width:100%;height:100%;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;animation:pvin .35s ease-out}#pv.wait img{visibility:hidden}@keyframes pvin{from{opacity:0;transform:scale(.96)}}
+#pv img{display:block;width:100%;height:100%;-webkit-touch-callout:default;-webkit-user-select:none;user-select:none;animation:pvin .35s ease-out}#pv.wait img{visibility:hidden}@keyframes pvin{from{opacity:0;transform:scale(.96)}}
 #pvmsg{flex:none;font-size:16px;line-height:1.45;text-align:center;min-height:23px;text-wrap:balance}#pv .bt{flex:none;display:flex;gap:12px;width:100%;max-width:360px}#pv .bt button{flex:1;min-height:54px;border-radius:16px;font-size:18px;font-weight:700}#pv .bt button[hidden]{display:none}#pvno{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}#pvok{background:#fff;color:#0A2F86}
 .tcard{position:relative;overflow:hidden;padding:20px 20px 22px;margin:0 0 12px}.tcard>*{position:relative}
 /* 稱號卡右側的浮水印地圖 */
@@ -253,9 +253,25 @@ body:not([data-page=home]) #aud{display:none}
 @media(max-width:380px){.memo{grid-template-columns:112px 1fr;margin-top:54px}.memo b{font-size:16px}.memo div.t{padding-left:18px}#aud{top:calc(env(safe-area-inset-top) + 8px);right:10px}#aud .glass.round{width:38px;min-height:38px}#apan{top:46px}.pick h2{font-size:25px}.pick .sub{font-size:13px}.chip{padding:0 8px;font-size:14.5px}.chips{gap:5px}}
 @media(max-width:340px){#home .yr{font-size:66px}.duo{grid-template-columns:minmax(0,1fr) 112px}.who .fig{width:150px}.stats dd.n{font-size:22px}.stats dd.n.lg{font-size:19px}.memo{margin-top:40px}.memo b{font-size:15px}.ph .fig{height:calc(100% + 26px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#hint{animation:hintstill 2.1s linear forwards!important}@keyframes hintstill{0%,85%{opacity:1}100%{opacity:0}}}
+/* ---------- Android 輕量模式 ---------- */
+.lite body,.lite .edge,.lite .stick{transition:none}
+.lite .beam{animation:none;transform:rotate(calc((var(--a) + var(--b))/2))}
+.lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.18) 55%,rgba(255,255,255,.25))}
+.lite .bar .grow{background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 86%,#fff),color-mix(in srgb,var(--deep) 88%,#000) 62%)}.lite .bar .round{background:color-mix(in srgb,var(--deep) 78%,transparent)}
+.lite #start{background:linear-gradient(180deg,#F0764A,#E4532B 55%,#EC6A3E)}
+.lite .mapbox svg,.lite .list{-webkit-mask:none;mask:none}
+/* 用漸層代替遮罩，柔化地圖上下緣與清單底部 */
+.lite .slide .mapbox:not(.mystery)::before,.lite .slide .mapbox:not(.mystery)::after{content:"";position:absolute;left:0;right:0;height:46px;z-index:1;pointer-events:none}.lite .slide .mapbox::before{top:-1px;background:linear-gradient(rgba(26,76,158,.6),rgba(26,76,158,0))}.lite .slide .mapbox::after{bottom:-1px;background:linear-gradient(rgba(29,94,203,0),rgba(29,94,203,.6))}.lite .stamp,.lite .tip{z-index:2}
+.lite .pick .bar{padding-top:26px;background:linear-gradient(color-mix(in srgb,var(--base) 0%,transparent),var(--base) 34%)}
+.lite .mystery .q text{filter:none}.lite .mystery .halo{animation:none}
+.lite #crowd{transition:transform .5s ease-out}.lite #crowd svg{position:absolute;inset:0;will-change:transform;animation:hop 1.24s infinite}.lite #crowd svg:nth-child(2){animation-delay:-.4s}.lite #crowd svg:nth-child(3){animation-delay:-.82s}
+.lite body:not([data-page=home]) #crowd svg,.lite .page:not(.on) *{animation-play-state:paused}
+.lite .eq .h i{animation:grow .8s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i)*70ms + .4s)}
 </style>
 </head>
 <body data-page="home">
+<script>/* Android 用輕量模式，避免換頁卡頓與閃爍。網址加 ?lite=1 可以在電腦上預覽 */
+const LITE=/Android/i.test(navigator.userAgent)||/[?&]lite=1/.test(location.search);if(LITE)document.documentElement.classList.add('lite')</script>
 <div id="stage" aria-hidden="true"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div><div id="photo"></div><div id="crowd"></div></div>
 
 <main>
@@ -495,15 +511,20 @@ $$('#band .fig').forEach(m=>{m.onclick=()=>{m.classList.remove('five');void m.of
   const W=Math.max(400,Math.ceil(180*innerWidth/(innerHeight*.29))),N=Math.ceil(W/55)+1;let s='';
   for(let i=0;i<N;i++)s+=fan(-15+i*55,62.5+(i*3%4)*5,(i*2+1)%5,[1,0,-1,1,0,1,-1,0][i%8],'S'+i%3);
   for(let i=0;i<N;i++)s+=fan(-42.5+i*55,97.5+(i*5%3)*5,(i*3)%5,[0,1,1,-1,1,0,1,-1][i%8],'S'+(i+1)%3);
-  $('#crowd').innerHTML=`<svg viewBox="0 0 ${W} 180" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${s}</svg>`})();
+  const wrap=x=>`<svg viewBox="0 0 ${W} 180" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${x}</svg>`;
+  if(LITE){const all=s.split('<g class="fan">').slice(1).map(x=>'<g>'+x),back=all.slice(0,N),front=all.slice(N);$('#crowd').innerHTML=wrap(back.join(''))+wrap(front.filter((_,i)=>i%2).join(''))+wrap(front.filter((_,i)=>!(i%2)).join(''))}
+  else $('#crowd').innerHTML=wrap(s)})();
 if(HOME_PHOTO){$('#photo').style.backgroundImage=`url("${HOME_PHOTO}")`;$('#photo').classList.add('on')}
 
 /* ---------- 彩帶 ---------- */
-const fx=(()=>{const c=$('#fx'),g=c.getContext('2d');let p=[],on=false,W,H;const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',size);
- const col=['#FFD23F','#FF6A3D','#37C6F4','#fff','#3DDC97'];
- function loop(){g.clearRect(0,0,W,H);p=p.filter(o=>o.y<H+30&&o.t<400);for(const o of p){o.t++;o.vy+=.13;o.vx*=.985;o.vy=Math.min(o.vy,3.4+o.s*.1);o.x+=o.vx+Math.sin(o.t*.06+o.a)*.7;o.y+=o.vy;g.save();g.translate(o.x,o.y);g.rotate(o.a+o.t*.05);g.scale(1,Math.cos(o.t*.12+o.a));g.fillStyle=o.c;g.fillRect(-o.s/2,-o.s*.3,o.s,o.s*.6);g.restore()}
-  if(p.length)requestAnimationFrame(loop);else{on=false;g.clearRect(0,0,W,H)}}
- return (n=90)=>{if(calm)return;for(let i=0;i<n;i++){const L=i%2;p.push({x:L?-10:W+10,y:H*(.45+Math.random()*.25),vx:(L?1:-1)*(3+Math.random()*9),vy:-(5+Math.random()*9),s:7+Math.random()*8,c:col[i%5],a:Math.random()*6,t:0})}if(!on){on=true;loop()}}})();
+const fx=(()=>{const c=$('#fx'),g=c.getContext('2d');let p=[],on=false,W=0,H=0,last=0;const size=()=>{if(W===innerWidth&&H===innerHeight)return;const r=LITE?1:Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',size);
+ const col=['#FFD23F','#FF6A3D','#37C6F4','#fff','#3DDC97'],LIFE=300;
+ /* 依實際經過的時間移動：手機再慢，彩帶也會在 5 秒內結束 */
+ function loop(now){const dt=Math.min(250,now-(last||now-16.7));last=now;for(let k=Math.max(1,Math.round(dt/16.7));k--;)for(const o of p){o.t++;o.vy+=.13;o.vx*=.985;o.vy=Math.min(o.vy,3.4+o.s*.1);o.x+=o.vx+Math.sin(o.t*.06+o.a)*.7;o.y+=o.vy}
+  p=p.filter(o=>o.y<H+30&&o.t<LIFE);g.clearRect(0,0,W,H);for(const o of p){g.save();g.globalAlpha=Math.min(1,(LIFE-o.t)/40);g.translate(o.x,o.y);g.rotate(o.a+o.t*.05);g.scale(1,Math.cos(o.t*.12+o.a));g.fillStyle=o.c;g.fillRect(-o.s/2,-o.s*.3,o.s,o.s*.6);g.restore()}
+  if(p.length)requestAnimationFrame(loop);else{on=false;last=0;g.clearRect(0,0,W,H)}}
+ const go=(n=90)=>{if(calm)return;if(LITE)n=Math.round(n*.4);for(let i=0;i<n;i++){const L=i%2;p.push({x:L?-10:W+10,y:H*(.45+Math.random()*.25),vx:(L?1:-1)*(3+Math.random()*9),vy:-(5+Math.random()*9),s:7+Math.random()*8,c:col[i%5],a:Math.random()*6,t:0})}if(!on){on=true;last=0;requestAnimationFrame(loop)}};
+ go.clear=()=>{p=[];g.clearRect(0,0,W,H)};return go})();
 
 /* ---------- 音效 ----------
    全部用程式即時產生，不需要音檔。VOL 是音量（0～1），設成 0 就沒有聲音 */
@@ -594,7 +615,7 @@ const FOOT={home:'#7D1A10','':'#BB5D20',blue:'#2C7AC0',green:'#668D57',rose:'#C0
 const EDGE={'':'#9C3B18',blue:'#184696',green:'#245C46',rose:'#91304A'};
 function cue(c){document.body.dataset.cue=c||'';const e=EDGE[c||''];document.documentElement.style.backgroundColor=e;$('#stage').style.backgroundColor=e;$('.edge.t').style.backgroundColor=e;$('.edge.b').style.backgroundColor=FOOT[document.body.dataset.page+(c||'')]||FOOT[c||'']||e;
   const m=document.createElement('meta');m.name='theme-color';m.content=e;$('meta[name=theme-color]').replaceWith(m)}
-function go(id){const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;$('#apan').hidden=true;$('#abtn').setAttribute('aria-expanded',false);if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
+function go(id){fx.clear();const now=$('.page.on'),i=ORDER.indexOf(id);$$('.page').forEach(p=>p.classList.toggle('left',ORDER.indexOf(p.id)<i));now&&now.classList.remove('on');$('#'+id).classList.add('on');document.body.dataset.page=id;$('#apan').hidden=true;$('#abtn').setAttribute('aria-expanded',false);if(id!=='story')cue(CUE[id]);if(id!=='home')$('#photo').classList.remove('on');else if(HOME_PHOTO)$('#photo').classList.add('on')}
 addEventListener('pointerdown',e=>{const b=e.target.closest('.glass');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}});
 
 /* ---------- 勾選頁 ---------- */
@@ -614,7 +635,7 @@ addEventListener('click',e=>{
   const s=e.target.closest('.show');if(s){const i=+s.dataset.i,on=!picked.has(i);on?picked.add(i):picked.delete(i);s.setAttribute('aria-pressed',on);counts();return}
   const c=e.target.closest('.chip');if(c){origin=c.dataset.c;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('#mini .cty').forEach(p=>p.classList.toggle('sel',p.dataset.c===origin));$('#send').removeAttribute('aria-disabled');counts()}
 });
-$('#start').onclick=()=>{fx(70);go('h1')};
+$('#start').onclick=()=>{go('h1');LITE||fx(70)};
 
 /* ---------- 聲音面板 ---------- */
 (()=>{const box=$('#aud'),pan=$('#apan'),btn=$('#abtn'),st=AUDIO.st;
@@ -726,7 +747,7 @@ function story(){
 }
 function player(L){
   let i=-1,el=0,last=0,paused=false,dead=false,j=null,mapDone=0;const sl=$$('.slide',$('#story')),pg=$$('.prog i'),btn=$('[data-s=pause]');
-  function show(k){if(k<0)return;if(k>=L.length)return end();j&&j.stop();j=null;SOUND.cut();L[k].snd&&SOUND.scene(...L[k].snd);sl.forEach((s,x)=>{s.classList.toggle('on',x===k);s.classList.toggle('out',x<k)});i=k;el=0;mapDone=0;cue(L[k].c);pg.forEach((p,x)=>p.style.setProperty('--p',x<k?1:0));
+  function show(k){if(k<0)return;if(k>=L.length)return end();i>=0&&fx.clear();j&&j.stop();j=null;SOUND.cut();L[k].snd&&SOUND.scene(...L[k].snd);sl.forEach((s,x)=>{s.classList.toggle('on',x===k);s.classList.toggle('out',x<k)});i=k;el=0;mapDone=0;cue(L[k].c);pg.forEach((p,x)=>p.style.setProperty('--p',x<k?1:0));
     if(paused)toggle();const e=sl[k];L[k].go&&L[k].go(e);if(L[k].map)j=Journey($('.mapbox',e),$('.line',e),result.t,()=>{mapDone=1});if(L[k].party)setTimeout(()=>{if(i===k&&!dead){fx(150);L[k].cheer&&SOUND.cheer()}},1150);$('[data-s=prev]').disabled=k===0;$('[data-s=next]').textContent=k===L.length-1?'看完整足跡':'下一張'}
   function toggle(){paused=!paused;if(j)j.paused=paused;btn.innerHTML=paused?ICON.play:ICON.pause;btn.setAttribute('aria-label',paused?'繼續':'暫停')}
   function end(){stop();final();SOUND.scene('final')}
@@ -817,14 +838,14 @@ const SHARE=(()=>{
     try{const b=await shareImage();if(id!==job)return;file=new File([b],'recap2026.png',{type:'image/png'});
       const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});if(id!==job)return;
       img.src=d;await img.decode().catch(()=>{});box.classList.remove('wait');
-      if(can()){msg.textContent='長按圖片可以儲存，或按「確定」選擇分享方式';ok.textContent='確定';ok.hidden=false}
-      else if(touch())msg.textContent='請長按圖片儲存，再到 Instagram 或 Facebook 分享';
+      if(can()){msg.textContent='長按圖片上方的空白處可以儲存，或按「確定」選擇分享方式';ok.textContent='確定';ok.hidden=false}
+      else if(touch())msg.textContent='請長按圖片上方的空白處儲存，再到 Instagram 或 Facebook 分享';
       else{msg.textContent='這個瀏覽器不能直接分享，可以先下載圖片';ok.textContent='下載圖片';ok.hidden=false}
     }catch(e){if(id===job){box.classList.remove('wait');msg.textContent='圖片沒有做成功，請返回再試一次'}}
   }
   ok.onclick=async()=>{if(!file)return;
     if(!can()){url&&URL.revokeObjectURL(url);url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();return}
-    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')msg.textContent='清單沒有打開，請長按圖片儲存'}};
+    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')msg.textContent='清單沒有打開，請長按圖片上方的空白處儲存'}};
   $('#pvno').onclick=close;box.onclick=e=>{if(e.target===box)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
   return {open};
 })();
@@ -836,7 +857,7 @@ $('#send').onclick=()=>{
   record();
   const sel=DATA.shows.filter(s=>picked.has(s.i));
   if(!sel.length){$('#story').innerHTML=`<div class="slide on"><h2>今年還沒見到面</h2><div class="hero" style="margin:24px 0">${figure('vocal')}</div><p>沒關係，2027 年舞台前見</p></div>`;go('story');cue('green');setTimeout(()=>SOUND.scene('bye'),600);return}
-  const t=calcStats(sel,origin),r=pickTitle(t);result={t,sel,...r};fx(120);story();
+  const t=calcStats(sel,origin),r=pickTitle(t);result={t,sel,...r};story();LITE||fx(120);
 };
 </script>
 </body>
